@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>HoraCloudKitContainer</key>
+	<string>$(HORA_CLOUDKIT_CONTAINER)</string>
+	<key>HoraPublisherName</key>
+	<string>$(HORA_PUBLISHER_NAME)</string>
+	<key>HoraPrivacyContact</key>
+	<string>$(HORA_PRIVACY_CONTACT)</string>
+	<key>HoraPrivacyURL</key>
+	<string>$(HORA_PRIVACY_URL)</string>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>With “Alarm when time’s up” on, Hora sets one alarm for when your countdown ends. It is set on this device and nothing is sent anywhere.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+</dict>
+</plist>

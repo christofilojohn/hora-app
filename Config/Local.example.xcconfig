@@ -1,0 +1,3 @@
+// Copy to Local.xcconfig (ignored by git) and fill in. Only device builds need it;
+// simulator builds sign ad hoc.
+DEVELOPMENT_TEAM =

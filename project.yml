@@ -1,0 +1,247 @@
+name: Hora
+options:
+  bundleIdPrefix: eu.aquark
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  xcodeVersion: "27.2"
+# Signing team: Config/Local.xcconfig (not in the repository; copy Config/Local.example.xcconfig).
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Hora:
+    type: application
+    platform: iOS
+    sources:
+      - path: Hora
+      # The privacy policy's one source: shown in Settings → Privacy Policy and rendered to
+      # docs/privacy-policy.html by tools/make_privacy_policy.py.
+      - path: docs/privacy-policy.md
+        buildPhase: resources
+    dependencies:
+      - target: HoraWidgets
+      # The Apple Watch app (a single-target watchOS app), embedded in Hora.app/Watch.
+      # Held back from 1.1: uncomment to ship it (and add the watch screenshots).
+      # - target: HoraWatch
+    entitlements:
+      path: Config/Hora.entitlements
+      # XcodeGen rewrites the entitlements file from these on every generate, so they
+      # must live here, not only in the file.
+      properties:
+        com.apple.security.application-groups: [group.eu.aquark.hora]
+        com.apple.developer.icloud-container-identifiers: [iCloud.eu.aquark.hora]
+        com.apple.developer.icloud-services: [CloudKit]
+        aps-environment: development
+        # The end-of-countdown notification is Time Sensitive (a capability, no approval).
+        com.apple.developer.usernotifications.time-sensitive: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.aquark.hora
+        # Simulator builds sign ad hoc with the entitlements file as-is, so the App Group
+        # exists in the simulator without a team. Device builds use automatic signing with
+        # DEVELOPMENT_TEAM (see README, "iCloud sync setup").
+        "CODE_SIGN_STYLE[sdk=iphonesimulator*]": Manual
+        "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+        PRODUCT_NAME: Hora
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: YES
+        # Config/Hora-Info.plist holds the keys Xcode has no INFOPLIST_KEY_ setting for
+        # (e.g. NSAlarmKitUsageDescription, which INFOPLIST_KEY_ silently drops).
+        INFOPLIST_FILE: Config/Hora-Info.plist
+        # The CloudKit container sync uses. Must match Config/Hora.entitlements. Set to ""
+        # to build without iCloud (e.g. a free developer team): the toggle then says sync
+        # isn't set up in this build, and everything stays local.
+        HORA_CLOUDKIT_CONTAINER: iCloud.eu.aquark.hora
+        # Privacy policy placeholders (the only place they are set). They fill
+        # {{HORA_PUBLISHER_NAME}} / {{HORA_PRIVACY_CONTACT}} in docs/privacy-policy.md, both
+        # in the app (via Info.plist) and in docs/privacy-policy.html + site/index.html
+        # (tools/make_privacy_policy.py reads them from here).
+        HORA_PUBLISHER_NAME: "Ioannis Christofilogiannis"
+        HORA_PRIVACY_CONTACT: "jchr2001@gmail.com"
+        # Optional: where docs/privacy-policy.html is hosted (the App Store Privacy Policy
+        # URL). Empty: the app shows only its bundled copy.
+        HORA_PRIVACY_URL: "https://horaapp.pages.dev/privacy"
+        INFOPLIST_KEY_CFBundleDisplayName: Hora
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        # No encryption beyond what iOS itself provides (HTTPS/CloudKit by the system); no
+        # CryptoKit/CommonCrypto. Answers App Store Connect's export-compliance question.
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        # iPhone (and the iPhone Duo) stays portrait; iPad gets every orientation, which also
+        # lets it run in Split View, Slide Over, Stage Manager and resizable windows.
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Hora uses the microphone only while you hold the mic button, to turn what you say into a timer name or note. Audio is processed on your device and is never sent anywhere."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Hora turns short spoken phrases into text using on-device recognition only. What you say is never sent anywhere."
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "To let you choose which calendar your sessions go to, Hora needs to see your calendars' names. It reads calendar names only and never reads your events."
+        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: "Hora can add finished focus sessions to your calendar. It only writes new events and never reads your existing calendar."
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Hora takes one location reading (to about 100 m) when you add a place or open Places, and, with place learning on, when a session starts, so sessions are filed under places like Home or Library. Places are kept on your device, or in your own private iCloud if you turn on iCloud sync, and you can delete them any time."
+  HoraWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: HoraWidgets
+      - path: Hora/Shared
+      - path: Hora/Engine/SessionState.swift
+      - path: Hora/Engine/SessionController.swift
+      - path: Hora/Engine/FocusActivityState.swift
+      - path: Hora/Views/Components/Design.swift
+    entitlements:
+      path: Config/HoraWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.eu.aquark.hora]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.aquark.hora.Widgets
+        # Simulator builds sign ad hoc with the entitlements file as-is, so the App Group
+        # exists in the simulator without a team. Device builds use automatic signing with
+        # DEVELOPMENT_TEAM (see README, "iCloud sync setup").
+        "CODE_SIGN_STYLE[sdk=iphonesimulator*]": Manual
+        "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+        PRODUCT_NAME: HoraWidgets
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/HoraWidgets-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Hora
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+  # Apple Watch companion (1.1): a single-target watchOS app embedded in the iOS app, plus
+  # its complication extension. The iPhone stays the source of truth (WatchConnectivity);
+  # no SwiftData, no CloudKit here. Shared pure code: Hora/WatchShared (wire format, face
+  # mapping), SessionState/FocusActivityState, the palette.
+  HoraWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: HoraWatch
+      # The layered icon (default, dark, clear, tinted) is shared with the iPhone app.
+      - path: Hora/Resources/AppIcon.icon
+        buildPhase: resources
+      - path: HoraWatchShared
+      - path: Hora/WatchShared
+      - path: Hora/Engine/SessionState.swift
+      - path: Hora/Engine/FocusActivityState.swift
+      - path: Hora/Shared/SharedContainer.swift
+      - path: Hora/Views/Components/Design.swift
+      - path: Hora/Views/Focus/FocusDial.swift
+    dependencies:
+      - target: HoraWatchWidgets
+    entitlements:
+      path: Config/HoraWatch.entitlements
+      properties:
+        # The same group id as the iPhone's, registered once; on the watch it is a separate,
+        # watch-only container shared by the watch app and its complications.
+        com.apple.security.application-groups: [group.eu.aquark.hora]
+    settings:
+      base:
+        # Embedded watch apps must start with the iOS app's bundle id.
+        PRODUCT_BUNDLE_IDENTIFIER: eu.aquark.hora.watchkitapp
+        "CODE_SIGN_STYLE[sdk=watchsimulator*]": Manual
+        "CODE_SIGN_IDENTITY[sdk=watchsimulator*]": "-"
+        PRODUCT_NAME: HoraWatch
+        TARGETED_DEVICE_FAMILY: "4"
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Hora
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: eu.aquark.hora
+        # A companion: needs Hora on the iPhone (no standalone mode in this version).
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SKIP_INSTALL: YES
+  HoraWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: HoraWatchWidgets
+      - path: HoraWatchShared
+      - path: Hora/WatchShared
+      - path: Hora/Engine/SessionState.swift
+      - path: Hora/Engine/FocusActivityState.swift
+      - path: Hora/Shared/SharedContainer.swift
+      - path: Hora/Views/Components/Design.swift
+      - path: Hora/Views/Focus/FocusDial.swift
+    entitlements:
+      path: Config/HoraWatchWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.eu.aquark.hora]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.aquark.hora.watchkitapp.Widgets
+        "CODE_SIGN_STYLE[sdk=watchsimulator*]": Manual
+        "CODE_SIGN_IDENTITY[sdk=watchsimulator*]": "-"
+        PRODUCT_NAME: HoraWatchWidgets
+        TARGETED_DEVICE_FAMILY: "4"
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/HoraWatchWidgets-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Hora
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+  HoraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: HoraTests
+    dependencies:
+      - target: Hora
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.aquark.hora.Tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Hora.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hora"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  HoraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: HoraUITests
+    dependencies:
+      - target: Hora
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: eu.aquark.hora.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Hora
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  HoraWatch:
+    build:
+      targets:
+        HoraWatch: all
+        HoraWatchWidgets: all
+    run:
+      config: Debug
+  Hora:
+    build:
+      targets:
+        Hora: all
+        HoraWidgets: all
+        HoraTests: [test]
+        HoraUITests: [test]
+    test:
+      targets:
+        - HoraTests
+        - HoraUITests
+      gatherCoverageData: false
+    run:
+      config: Debug

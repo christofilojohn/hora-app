@@ -1,0 +1,1599 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		016EE74E5E4CEAA1B3A0DDCE /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FD45E8DD185FAA72F544E4 /* SessionController.swift */; };
+		0299C2AE9B726C17E51C07A6 /* HoraShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE150099A902DA59789BFF9 /* HoraShortcuts.swift */; };
+		02F379E01345D3D7A3DA5048 /* v1-default.store in Resources */ = {isa = PBXBuildFile; fileRef = F7B873DE8D04BF1D9BC732A2 /* v1-default.store */; };
+		040F6AFD26739F4681973585 /* CloudSchemaSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B4C06807F55EA3FFC1921BF /* CloudSchemaSetup.swift */; };
+		055FD8B990301137E085EFDA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 341176E9AE2E504A1C26AD4B /* Assets.xcassets */; };
+		0790EAE2E5B1AB8B93E82CBA /* JustFiveControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1145C8956D9E24BEBA75CDC5 /* JustFiveControl.swift */; };
+		08C303530F093F4FEACCD9FB /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23BCEB94091247C39362A7C2 /* AppModelTests.swift */; };
+		0930EA12BCAE39A51C33A732 /* HoraWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7547F4B7F78070994B48BEA5 /* HoraWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		09AF13FD8729C561F77B3B56 /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0BF6EFDE64A1490ACBF9C8 /* IntroView.swift */; };
+		0A1DAD6D3D1B9BB2007F5C02 /* CategoryPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B7202AF8B5A8745D276A60 /* CategoryPicker.swift */; };
+		0EE097E9F1075A501D58A4BA /* CalendarChoiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4900B9A6CF395B7A3780D43 /* CalendarChoiceTests.swift */; };
+		0F4FD53898CA397C5911F96B /* CalendarPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA3D0EAF9E99BBFA0CA637D9 /* CalendarPicker.swift */; };
+		106EB931DA57394A989503A2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C952FD4716C626AAA7FE4A0D /* AppIcon.icon */; };
+		137A590356F1C446BFE24C31 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B125DBDF242094A444CDEC /* WidgetSnapshot.swift */; };
+		13F982553B7485C6E899D3C4 /* FocusFilterUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D3B2FD96342EED644B2B0C6 /* FocusFilterUITests.swift */; };
+		143AFBCDE343985A6178ABA9 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24904FB52A29F7BFE334358 /* InsightsView.swift */; };
+		14A0812206F4144022892289 /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862EBF655D38525E9FCCA0EA /* SharedContainer.swift */; };
+		15B0791F25A7BB9EF2DCE015 /* WatchContextFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9B9E9430DD720362647478 /* WatchContextFile.swift */; };
+		16D55AEECBC9A229C1D469B6 /* FocusLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CDF04C4784E689534EF114C /* FocusLiveActivity.swift */; };
+		16F9D70C7AFC515F3621F8F6 /* WatchClientTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148608CA8CC88356F41D4751 /* WatchClientTransport.swift */; };
+		17182192E7E97BA6A951326B /* AdaptiveLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9820216F4267A732E5EF67E /* AdaptiveLayout.swift */; };
+		17BA0D973687C4C5D8E10D6B /* StoreMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D6EDD1FC3A85F0B2840B807 /* StoreMaintenance.swift */; };
+		1875454FC5E96BBDB3A1CE1E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E2B992DFD2A1DA9AF781F4BE /* Assets.xcassets */; };
+		18B283CAC94E439A7851B333 /* QuickStartEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639BF4CC5DE315848ECB6FE2 /* QuickStartEditor.swift */; };
+		1A3E192FA1595C89A856BE89 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B995BADE36552E98214CD70A /* LearningTests.swift */; };
+		1B2B128DA0F78C3B0A3A0CF2 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E38125E275DA59966C82938A /* SpeechService.swift */; };
+		1EE4ECC98619379D93DD268F /* DataModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7102BF89976E3095E23DE9FA /* DataModelTests.swift */; };
+		2077832D02A59F120ED770BE /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7237216052D88F5634EA098D /* FocusActivityAttributes.swift */; };
+		231D888B8CB66322B6E422DD /* CategoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A12D45091B65499B686987C /* CategoryTests.swift */; };
+		237322E356B08696B28BE25A /* TimersHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D4412BC90CD90AD3211F31 /* TimersHomeView.swift */; };
+		2750590F9CAA19BEF1E20493 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3478A2F06C36E9AC8B3FC741 /* PrivacyInfo.xcprivacy */; };
+		284B0078B9D7B466B2145688 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CDB959C3C7C98D9421CCE /* CalendarService.swift */; };
+		2AE46D8906AE6A89BCF0794F /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862EBF655D38525E9FCCA0EA /* SharedContainer.swift */; };
+		2DCDE7C4D22FDF59237A9960 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4A4C5C4F2AEA771BFC7BE9 /* AppModel.swift */; };
+		2F309D0CC40C8BC939127C53 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1CDB89713AF7919F828DC4 /* Design.swift */; };
+		317A1ED8EB4320805A50EDD2 /* HoraWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A5BF8EEA43B65E912793CB /* HoraWatchApp.swift */; };
+		3313A78C8BCB5BD234F4CE1D /* LearningCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F81760AAD665F48D79B4A2 /* LearningCore.swift */; };
+		34D05476D175F688378740C0 /* privacy-policy.md in Resources */ = {isa = PBXBuildFile; fileRef = D61E6FCE7539523243B7E12D /* privacy-policy.md */; };
+		3509B74345AFB0FD9E8E93FC /* WatchDebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF250C5253C7F792F0506BC /* WatchDebugLaunch.swift */; };
+		3712099E340423A6676FD2F2 /* Entitlements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4759FD1EF9F2789E63B943EE /* Entitlements.swift */; };
+		3A70F9893E96E3DD89E3BDAA /* HoraWatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621459FAA2F27A1B68BF2014 /* HoraWatchWidgets.swift */; };
+		3ACDAE22B8333BD6E0540A57 /* WatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AAB7051FDF6B81067E0040 /* WatchLink.swift */; };
+		3B15992D4B61548267BEE3B8 /* FocusFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1023EA97D0C90D95BFD84CC2 /* FocusFilterTests.swift */; };
+		3CB5274C75E77520641E96DC /* QuickStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CEA14F9F322631CD33CEE08 /* QuickStart.swift */; };
+		3D53EF5BBACABFF0829D675A /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862EBF655D38525E9FCCA0EA /* SharedContainer.swift */; };
+		3F8EAC96D028DED7FF85C8D7 /* Explainers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16959DD9BC2EFEF483AB96B /* Explainers.swift */; };
+		40402E36EFAC250905DDBD7A /* SessionReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A458B514E7FDD8F782370732 /* SessionReport.swift */; };
+		4258BEF27A28079B32CFFACD /* ParkingLotPadUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BAD6254BF2FFFD484CF2A7 /* ParkingLotPadUITests.swift */; };
+		428314D014F614676D8D550B /* InsightsAggregate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E5BC4D4625CF5E6E65F7B9 /* InsightsAggregate.swift */; };
+		448D7C517BD23AED615FEEFD /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03198D14BF0B02A0222070F8 /* LocationService.swift */; };
+		451804054C8E6AE648718E64 /* FocusActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */; };
+		49BC1D5BD4D9B697441F4F64 /* CalendarProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D507EA3E0CC99A525D525C7 /* CalendarProbe.swift */; };
+		4C380BEF4EEED5FF8BB1DDA2 /* HoraWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 49BEB2483A13B59E3AB87E12 /* HoraWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		500971AE36B25ED5A99F06E2 /* HoraIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9BC809494FB283D74D62B3 /* HoraIntents.swift */; };
+		50B41E740D70F44982D8858F /* PlacesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ADC51946D23338846A08055 /* PlacesUITests.swift */; };
+		5154722767D202D1315E3ED2 /* HoraIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9BC809494FB283D74D62B3 /* HoraIntents.swift */; };
+		53C72AEE7CE063D7FE0BA4EB /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD24F373365689F2D3798A7 /* WatchViews.swift */; };
+		559B662DC0E7F4767154F214 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E3ABED2F7A0EC3473FBB389 /* Models.swift */; };
+		5759F0073B8EAC26FFEA4C77 /* WatchContextFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9B9E9430DD720362647478 /* WatchContextFile.swift */; };
+		5A969101F37E29B58A85EBCC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7F667D5A848838A795DD4730 /* PrivacyInfo.xcprivacy */; };
+		6112B81185CE67E2AF7DA68D /* WatchFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */; };
+		64CB90DCEB9872BA4AF7F93F /* KeyboardCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A286F8E85DD055068484B0EA /* KeyboardCommands.swift */; };
+		68E5225829C378797A85FEF3 /* FocusActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */; };
+		6EF9572360B0AF14B06C772D /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1CDB89713AF7919F828DC4 /* Design.swift */; };
+		6F7E081C0616ED7129A9C3D9 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B6BD4188CCE9D59541E138 /* PrivacyPolicyView.swift */; };
+		7027CD19F52F167F624F89B4 /* AlarmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A5BB5BF2A08613A1B563E9 /* AlarmTests.swift */; };
+		713540D00DF4945CEFD3A94E /* AlarmService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9178D2CC8C4ACC1BCD40DA6A /* AlarmService.swift */; };
+		71E5597266BB374C6283A03E /* OneOneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9625C9978095AAE99724CB02 /* OneOneTests.swift */; };
+		74B40757AED6F5E388987B27 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342EA5085EE54A2391FB6C49 /* SessionState.swift */; };
+		74D2E34F8F1E9D06DF717E19 /* FocusFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A34039ABF113F2EF5DC99A5 /* FocusFlowUITests.swift */; };
+		7CC776D1E5DD110F4E3AA348 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94DA197C0FDE9CE2FDC392C /* TestSupport.swift */; };
+		7E49334E70B2401FD49E0405 /* WatchWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = E691A9BDF25CC5A090F8F763 /* WatchWire.swift */; };
+		7E82D754D8B5E06322FA3FF9 /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7237216052D88F5634EA098D /* FocusActivityAttributes.swift */; };
+		8084F7CE92A40299CD3918C9 /* BatchThreeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161D15A285DDE86B9D080D3B /* BatchThreeTests.swift */; };
+		82AE0DA24455AA242DBE79F4 /* LayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5157CBCA743CE5B11B7267EA /* LayoutTests.swift */; };
+		82CBE6E93BCD5E6746263E83 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F349DCF4D013610C284AD9C4 /* NotificationService.swift */; };
+		8347F410079637CD904E0AC6 /* PrivacyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12F025F81EC5EB561930B32D /* PrivacyUITests.swift */; };
+		8372CFAC396645755B61B4EE /* WatchDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACDCAC803DE3606E5C0CD6E /* WatchDial.swift */; };
+		83B0E7721961DF5D8CCEC1A1 /* SuggestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D478EBF6405531489A9A43E /* SuggestionService.swift */; };
+		8493871F02CF5FD6ED32DEC3 /* LiveActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85848E7C56E1D8F9BA8CE257 /* LiveActivityService.swift */; };
+		861A4477A3A3D8BB5A44A753 /* SessionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CA69CABA5995BC8E004AA9C /* SessionEngineTests.swift */; };
+		873C0CB44FFE16B512F3A29B /* SessionSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4709A351034B5B9BF4B63A2 /* SessionSummaryView.swift */; };
+		88A1D9E1A8E63D401C975351 /* ExplainerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D76BD99DC1A93102179B14 /* ExplainerViews.swift */; };
+		89989177DF49A2A8B9285A15 /* WatchWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = E691A9BDF25CC5A090F8F763 /* WatchWire.swift */; };
+		9181EBE209FC0C6DBFEEEE1D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E823880AC316C3E4E0E823F3 /* PrivacyInfo.xcprivacy */; };
+		9243763ECC5595CF79D67176 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A3D2B2F5BD5EBE4DE233CA /* SampleData.swift */; };
+		95A1A65645CFBF253DF8B9B2 /* FocusActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */; };
+		98965722A1F4C72C68DE5D76 /* ExplainerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE57CDF6C3ADA6DC0A234A6B /* ExplainerTests.swift */; };
+		98A604D5AAD5AF4EAA888F28 /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36938CC86FC2F917BDA27BB3 /* SyncMonitor.swift */; };
+		9E53A38A26ED8A6BE0B655D7 /* PrivateGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A11295A18069B13FE16DF1 /* PrivateGlyph.swift */; };
+		9FBC1C2212D5C2D1F793AF8F /* IntroUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E443402B1318F7211938C6 /* IntroUITests.swift */; };
+		A152AFE13831DE6E0668030F /* WatchDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACDCAC803DE3606E5C0CD6E /* WatchDial.swift */; };
+		A1C103A6217FEB9E06A6329E /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8FF56AB5E5444B148B6A07 /* PerformanceTests.swift */; };
+		A4E17B2F46ADC0AD994995A0 /* HoraWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 309A69A95CB7F2F4B4A434BA /* HoraWidgetsBundle.swift */; };
+		A521C5D3D3F89B7C5A6C374B /* FocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D9DB1CC070A2394A6C7A4D /* FocusView.swift */; };
+		A7968B9095DEEFB9121EE2F6 /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5216D34B9556065D60ADF70E /* TodayWidget.swift */; };
+		A93911A82D6F912A2A923DA0 /* SessionCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBF8C7765608505D630F1AA /* SessionCommands.swift */; };
+		ADC280C2C89BFC67CE0DDE00 /* FocusActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */; };
+		AFC320A308F44C4C5C909922 /* PlacesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F04D8E62FCDAF3C50BD8CE2 /* PlacesTests.swift */; };
+		B012A2C5E020D40521272D4A /* AlarmKitScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 471AED3D2423754DF35CFC1E /* AlarmKitScheduler.swift */; };
+		B1CB31A22CC6E4EF98D55BB7 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C952FD4716C626AAA7FE4A0D /* AppIcon.icon */; };
+		B40C3D93789C5065037F2396 /* HoraStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043B0A48256ECB1948D44D11 /* HoraStore.swift */; };
+		B58AB2FCFED3B928DB37ADB4 /* FocusFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF013CD0DA05C06D901F76C /* FocusFilter.swift */; };
+		B763F1439CEBF523F37BE75C /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B125DBDF242094A444CDEC /* WidgetSnapshot.swift */; };
+		B8062BFF4D1F7160A5F7F765 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 154348B32B8B4DB172FCEAAA /* PrivacyInfo.xcprivacy */; };
+		BA07CEED2EA01E5C725807DC /* WatchWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = E691A9BDF25CC5A090F8F763 /* WatchWire.swift */; };
+		BA0BA75297034F7B6919E199 /* SurfaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD55C67D3FE170462B957A9 /* SurfaceTests.swift */; };
+		BB3F7ABA84F49257CE560617 /* BreakdownCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5605D8105B01602654D275E4 /* BreakdownCard.swift */; };
+		BDE982CE08AC7A1FF62BFE98 /* SessionCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBF8C7765608505D630F1AA /* SessionCommands.swift */; };
+		BE8B202C261A8945B1B2047A /* PrivacyPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86D61F79E53EC14A0BF47ECE /* PrivacyPolicyTests.swift */; };
+		BEA33A5956BB2E018282055D /* Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E6F897539F78DD727691D6 /* Schema.swift */; };
+		C00C44F217D275313697FC13 /* FocusDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF3244183515E26A2D57B1E /* FocusDial.swift */; };
+		C0A668A482F454D810B88201 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB2641673F8DA3485BF80087 /* SplashView.swift */; };
+		C2489591EF5EBD0272D615E6 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342EA5085EE54A2391FB6C49 /* SessionState.swift */; };
+		C7FC91E0EEFCF45567CBD26B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3014988BED804252627C502D /* SettingsView.swift */; };
+		C9768DF8A2FA017492D49309 /* LearningService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE803E856089408C70B38E10 /* LearningService.swift */; };
+		CA276F846A5E2762F8D1E34E /* FocusDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF3244183515E26A2D57B1E /* FocusDial.swift */; };
+		CBAC278A513F7F8235F7AE2B /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1CDB89713AF7919F828DC4 /* Design.swift */; };
+		CF11DA05A6B8646925FDF64B /* OneOneUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8871C3CC21511C855472B32C /* OneOneUITests.swift */; };
+		D1627468BB14B590C9176F63 /* CategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F83C1DFC27FD26EF55EB20D7 /* CategoriesView.swift */; };
+		D4038D04D27AF8A6AE054B2F /* ReplaceDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3AB96518CA1B228CCDBAA63 /* ReplaceDialog.swift */; };
+		D63744782BB22533861FEA89 /* MicButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48384CB67CCAD68A69C1D3F4 /* MicButton.swift */; };
+		D6DB42E99DC0E1628708D26A /* FocusSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACA5A7F381EC6F29763ED87 /* FocusSheets.swift */; };
+		D7BBAF42CDFDEBCC6BA873EE /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342EA5085EE54A2391FB6C49 /* SessionState.swift */; };
+		DB481C4BD0AF8A07F0E684AD /* QuickStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CEA14F9F322631CD33CEE08 /* QuickStart.swift */; };
+		DB5776F35B81706FF9A1BFE5 /* FocusDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF3244183515E26A2D57B1E /* FocusDial.swift */; };
+		DB99AC3B985EA6F7B77E4729 /* CalendarPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6EF58EEC258638A5E6A1BA4 /* CalendarPreferences.swift */; };
+		DFD2FFFA04402DA85D04CA75 /* AlarmUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361224EEF8F874B729C10A23 /* AlarmUITests.swift */; };
+		E01E1398D00F0E65BE0BCB68 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7AB6E581B41CE45A7FEEE5 /* RootView.swift */; };
+		E2BFBB033FB7FB6F79112413 /* HoraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A59FBC7AA992A8E63E637CF /* HoraApp.swift */; };
+		E3C7093EA41C624E27FC680C /* WatchFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */; };
+		E4D6C1AC8BB5E584D249C14E /* ActiveSessionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEFF9A56A9167071E6E9B7A /* ActiveSessionCard.swift */; };
+		E5C83F964E13D308AAF3A5EF /* OpenFeaturesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F828CD90670C5F1BCD0266 /* OpenFeaturesUITests.swift */; };
+		E887BD5F8B77BE7E4A8BF5C0 /* WatchFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */; };
+		EA02AAF071EA819C1ED3965F /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1CDB89713AF7919F828DC4 /* Design.swift */; };
+		EA2FDED7778FF7ED88AECF50 /* MonthLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5B768074AC5CFDC58C993B /* MonthLog.swift */; };
+		EB5523938F41F80E39F654CE /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862EBF655D38525E9FCCA0EA /* SharedContainer.swift */; };
+		EE4BAB5E65600A331F26636D /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342EA5085EE54A2391FB6C49 /* SessionState.swift */; };
+		F0097A21E2427AA8C78CDE5B /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FD45E8DD185FAA72F544E4 /* SessionController.swift */; };
+		F2B91872894096F2373F7EE0 /* StartReplacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = C827F699398245B0F99A2639 /* StartReplacement.swift */; };
+		F4CE384386093401AD9AD883 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C172DDB76760E46B1BEE865 /* SyncStatus.swift */; };
+		F4F577EF501D6A5C6369F93F /* NewTimerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AF1C7DE491E38483D0A79C2 /* NewTimerSheet.swift */; };
+		F6C3614E9E142B5FE7A48700 /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED4CFC972D13121BC8CDCF62 /* WatchStore.swift */; };
+		FADD9F15DA7EBD9CA9EF7DBD /* Routines.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49AC2D9A6B32C9231896A3A /* Routines.swift */; };
+		FB0AFE35EE291410A75EE8F3 /* WatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 337E3F85D97979551ADC63FF /* WatchTests.swift */; };
+		FB4AB8BCED43B462CAF35EDC /* MonthLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D37A42D9F0422774F3C3908 /* MonthLogView.swift */; };
+		FE90BCF6C7960EC8A5620821 /* PrivacyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A8B241295B4A7D468706B2 /* PrivacyPolicy.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		19CBDBDDAB9FA6CA443DE912 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F57252CD19D38A954643F51D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6580BC975EDA8DC1BFA83A6E;
+			remoteInfo = Hora;
+		};
+		261304851C768CAA29D0B62E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F57252CD19D38A954643F51D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6580BC975EDA8DC1BFA83A6E;
+			remoteInfo = Hora;
+		};
+		6E462B107FDBF9EBE515B419 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F57252CD19D38A954643F51D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32569C7EEF4F16F660A22FC0;
+			remoteInfo = HoraWatchWidgets;
+		};
+		ED1C501EDCCF6DC165AABFC3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F57252CD19D38A954643F51D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7DF1A5C2556026FB13B0810;
+			remoteInfo = HoraWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		35F302ACFEC638A3D79BB107 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0930EA12BCAE39A51C33A732 /* HoraWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB16C56D38E3D6F502BF7540 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4C380BEF4EEED5FF8BB1DDA2 /* HoraWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03198D14BF0B02A0222070F8 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		03A5BB5BF2A08613A1B563E9 /* AlarmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmTests.swift; sourceTree = "<group>"; };
+		043B0A48256ECB1948D44D11 /* HoraStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraStore.swift; sourceTree = "<group>"; };
+		07B125DBDF242094A444CDEC /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		0A12D45091B65499B686987C /* CategoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryTests.swift; sourceTree = "<group>"; };
+		0D8FF56AB5E5444B148B6A07 /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
+		0F04D8E62FCDAF3C50BD8CE2 /* PlacesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacesTests.swift; sourceTree = "<group>"; };
+		0FBF8C7765608505D630F1AA /* SessionCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCommands.swift; sourceTree = "<group>"; };
+		0FD24F373365689F2D3798A7 /* WatchViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
+		0FD55C67D3FE170462B957A9 /* SurfaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceTests.swift; sourceTree = "<group>"; };
+		1023EA97D0C90D95BFD84CC2 /* FocusFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusFilterTests.swift; sourceTree = "<group>"; };
+		1145C8956D9E24BEBA75CDC5 /* JustFiveControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustFiveControl.swift; sourceTree = "<group>"; };
+		12F025F81EC5EB561930B32D /* PrivacyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyUITests.swift; sourceTree = "<group>"; };
+		148608CA8CC88356F41D4751 /* WatchClientTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchClientTransport.swift; sourceTree = "<group>"; };
+		154348B32B8B4DB172FCEAAA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		161D15A285DDE86B9D080D3B /* BatchThreeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchThreeTests.swift; sourceTree = "<group>"; };
+		175B56CA89E33E75B6138101 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		1ADC51946D23338846A08055 /* PlacesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacesUITests.swift; sourceTree = "<group>"; };
+		1E3ABED2F7A0EC3473FBB389 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		22A11295A18069B13FE16DF1 /* PrivateGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivateGlyph.swift; sourceTree = "<group>"; };
+		23BCEB94091247C39362A7C2 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		24A5BF8EEA43B65E912793CB /* HoraWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraWatchApp.swift; sourceTree = "<group>"; };
+		26F828CD90670C5F1BCD0266 /* OpenFeaturesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFeaturesUITests.swift; sourceTree = "<group>"; };
+		27FD45E8DD185FAA72F544E4 /* SessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionController.swift; sourceTree = "<group>"; };
+		2ACA5A7F381EC6F29763ED87 /* FocusSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSheets.swift; sourceTree = "<group>"; };
+		2AF250C5253C7F792F0506BC /* WatchDebugLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchDebugLaunch.swift; sourceTree = "<group>"; };
+		2B4C06807F55EA3FFC1921BF /* CloudSchemaSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSchemaSetup.swift; sourceTree = "<group>"; };
+		2CEA14F9F322631CD33CEE08 /* QuickStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStart.swift; sourceTree = "<group>"; };
+		2F5B768074AC5CFDC58C993B /* MonthLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthLog.swift; sourceTree = "<group>"; };
+		3014988BED804252627C502D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		309A69A95CB7F2F4B4A434BA /* HoraWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraWidgetsBundle.swift; sourceTree = "<group>"; };
+		32BAD6254BF2FFFD484CF2A7 /* ParkingLotPadUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParkingLotPadUITests.swift; sourceTree = "<group>"; };
+		337E3F85D97979551ADC63FF /* WatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchTests.swift; sourceTree = "<group>"; };
+		341176E9AE2E504A1C26AD4B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		342EA5085EE54A2391FB6C49 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
+		3478A2F06C36E9AC8B3FC741 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		361224EEF8F874B729C10A23 /* AlarmUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmUITests.swift; sourceTree = "<group>"; };
+		36938CC86FC2F917BDA27BB3 /* SyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMonitor.swift; sourceTree = "<group>"; };
+		3A34039ABF113F2EF5DC99A5 /* FocusFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusFlowUITests.swift; sourceTree = "<group>"; };
+		3A59FBC7AA992A8E63E637CF /* HoraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraApp.swift; sourceTree = "<group>"; };
+		3C0BF6EFDE64A1490ACBF9C8 /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		3CDF04C4784E689534EF114C /* FocusLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusLiveActivity.swift; sourceTree = "<group>"; };
+		471AED3D2423754DF35CFC1E /* AlarmKitScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmKitScheduler.swift; sourceTree = "<group>"; };
+		4759FD1EF9F2789E63B943EE /* Entitlements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entitlements.swift; sourceTree = "<group>"; };
+		47B7202AF8B5A8745D276A60 /* CategoryPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryPicker.swift; sourceTree = "<group>"; };
+		48384CB67CCAD68A69C1D3F4 /* MicButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicButton.swift; sourceTree = "<group>"; };
+		49BEB2483A13B59E3AB87E12 /* HoraWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HoraWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4AF1C7DE491E38483D0A79C2 /* NewTimerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTimerSheet.swift; sourceTree = "<group>"; };
+		4E9BC809494FB283D74D62B3 /* HoraIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraIntents.swift; sourceTree = "<group>"; };
+		5157CBCA743CE5B11B7267EA /* LayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutTests.swift; sourceTree = "<group>"; };
+		51B6BD4188CCE9D59541E138 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
+		5216D34B9556065D60ADF70E /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
+		5605D8105B01602654D275E4 /* BreakdownCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakdownCard.swift; sourceTree = "<group>"; };
+		60D4412BC90CD90AD3211F31 /* TimersHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimersHomeView.swift; sourceTree = "<group>"; };
+		621459FAA2F27A1B68BF2014 /* HoraWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraWatchWidgets.swift; sourceTree = "<group>"; };
+		62A3D2B2F5BD5EBE4DE233CA /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		639BF4CC5DE315848ECB6FE2 /* QuickStartEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickStartEditor.swift; sourceTree = "<group>"; };
+		65E5BC4D4625CF5E6E65F7B9 /* InsightsAggregate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsAggregate.swift; sourceTree = "<group>"; };
+		668CDB959C3C7C98D9421CCE /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		675F8FA68A2A601522F5844C /* HoraWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HoraWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C172DDB76760E46B1BEE865 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
+		6D3B2FD96342EED644B2B0C6 /* FocusFilterUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusFilterUITests.swift; sourceTree = "<group>"; };
+		6D478EBF6405531489A9A43E /* SuggestionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionService.swift; sourceTree = "<group>"; };
+		6D6EDD1FC3A85F0B2840B807 /* StoreMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreMaintenance.swift; sourceTree = "<group>"; };
+		6DEFF9A56A9167071E6E9B7A /* ActiveSessionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionCard.swift; sourceTree = "<group>"; };
+		6DF3244183515E26A2D57B1E /* FocusDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusDial.swift; sourceTree = "<group>"; };
+		6FE150099A902DA59789BFF9 /* HoraShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraShortcuts.swift; sourceTree = "<group>"; };
+		7102BF89976E3095E23DE9FA /* DataModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModelTests.swift; sourceTree = "<group>"; };
+		71AAB7051FDF6B81067E0040 /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
+		7237216052D88F5634EA098D /* FocusActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivityAttributes.swift; sourceTree = "<group>"; };
+		7547F4B7F78070994B48BEA5 /* HoraWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoraWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		77E6F897539F78DD727691D6 /* Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Schema.swift; sourceTree = "<group>"; };
+		7CA69CABA5995BC8E004AA9C /* SessionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionEngineTests.swift; sourceTree = "<group>"; };
+		7D37A42D9F0422774F3C3908 /* MonthLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthLogView.swift; sourceTree = "<group>"; };
+		7D507EA3E0CC99A525D525C7 /* CalendarProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarProbe.swift; sourceTree = "<group>"; };
+		7F667D5A848838A795DD4730 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		85848E7C56E1D8F9BA8CE257 /* LiveActivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityService.swift; sourceTree = "<group>"; };
+		862EBF655D38525E9FCCA0EA /* SharedContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedContainer.swift; sourceTree = "<group>"; };
+		86D61F79E53EC14A0BF47ECE /* PrivacyPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyTests.swift; sourceTree = "<group>"; };
+		8871C3CC21511C855472B32C /* OneOneUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneOneUITests.swift; sourceTree = "<group>"; };
+		88D76BD99DC1A93102179B14 /* ExplainerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainerViews.swift; sourceTree = "<group>"; };
+		9178D2CC8C4ACC1BCD40DA6A /* AlarmService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmService.swift; sourceTree = "<group>"; };
+		933A2C76E461D30A4841247C /* Hora.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hora.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		93D9DB1CC070A2394A6C7A4D /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
+		9625C9978095AAE99724CB02 /* OneOneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneOneTests.swift; sourceTree = "<group>"; };
+		A286F8E85DD055068484B0EA /* KeyboardCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardCommands.swift; sourceTree = "<group>"; };
+		A458B514E7FDD8F782370732 /* SessionReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionReport.swift; sourceTree = "<group>"; };
+		A6EF58EEC258638A5E6A1BA4 /* CalendarPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPreferences.swift; sourceTree = "<group>"; };
+		A9820216F4267A732E5EF67E /* AdaptiveLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveLayout.swift; sourceTree = "<group>"; };
+		AD4A4C5C4F2AEA771BFC7BE9 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		B16959DD9BC2EFEF483AB96B /* Explainers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Explainers.swift; sourceTree = "<group>"; };
+		B995BADE36552E98214CD70A /* LearningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningTests.swift; sourceTree = "<group>"; };
+		BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFace.swift; sourceTree = "<group>"; };
+		C3AB96518CA1B228CCDBAA63 /* ReplaceDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplaceDialog.swift; sourceTree = "<group>"; };
+		C49AC2D9A6B32C9231896A3A /* Routines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Routines.swift; sourceTree = "<group>"; };
+		C827F699398245B0F99A2639 /* StartReplacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartReplacement.swift; sourceTree = "<group>"; };
+		C952FD4716C626AAA7FE4A0D /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		CACDCAC803DE3606E5C0CD6E /* WatchDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchDial.swift; sourceTree = "<group>"; };
+		CC9B0CB898837CBDC78EE6F5 /* HoraUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HoraUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD1CDB89713AF7919F828DC4 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+		CFEC390D779F70C8C15F0001 /* HoraTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HoraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2F81760AAD665F48D79B4A2 /* LearningCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningCore.swift; sourceTree = "<group>"; };
+		D4900B9A6CF395B7A3780D43 /* CalendarChoiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarChoiceTests.swift; sourceTree = "<group>"; };
+		D5A8B241295B4A7D468706B2 /* PrivacyPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicy.swift; sourceTree = "<group>"; };
+		D61E6FCE7539523243B7E12D /* privacy-policy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "privacy-policy.md"; sourceTree = "<group>"; };
+		D6E443402B1318F7211938C6 /* IntroUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroUITests.swift; sourceTree = "<group>"; };
+		D94DA197C0FDE9CE2FDC392C /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		DE57CDF6C3ADA6DC0A234A6B /* ExplainerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainerTests.swift; sourceTree = "<group>"; };
+		E2B992DFD2A1DA9AF781F4BE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E38125E275DA59966C82938A /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		E4709A351034B5B9BF4B63A2 /* SessionSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummaryView.swift; sourceTree = "<group>"; };
+		E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivityState.swift; sourceTree = "<group>"; };
+		E691A9BDF25CC5A090F8F763 /* WatchWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWire.swift; sourceTree = "<group>"; };
+		E823880AC316C3E4E0E823F3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EA3D0EAF9E99BBFA0CA637D9 /* CalendarPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPicker.swift; sourceTree = "<group>"; };
+		EB2641673F8DA3485BF80087 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		ED4CFC972D13121BC8CDCF62 /* WatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
+		ED7AB6E581B41CE45A7FEEE5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		EE803E856089408C70B38E10 /* LearningService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningService.swift; sourceTree = "<group>"; };
+		EEF013CD0DA05C06D901F76C /* FocusFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusFilter.swift; sourceTree = "<group>"; };
+		F24904FB52A29F7BFE334358 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		F349DCF4D013610C284AD9C4 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		F7B873DE8D04BF1D9BC732A2 /* v1-default.store */ = {isa = PBXFileReference; path = "v1-default.store"; sourceTree = "<group>"; };
+		F83C1DFC27FD26EF55EB20D7 /* CategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesView.swift; sourceTree = "<group>"; };
+		FE9B9E9430DD720362647478 /* WatchContextFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContextFile.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		06AF358B919530B5E289BA58 /* HoraWatchShared */ = {
+			isa = PBXGroup;
+			children = (
+				FE9B9E9430DD720362647478 /* WatchContextFile.swift */,
+				CACDCAC803DE3606E5C0CD6E /* WatchDial.swift */,
+			);
+			path = HoraWatchShared;
+			sourceTree = "<group>";
+		};
+		0B3D630BB770FE7A7DAD4CBC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2B4C06807F55EA3FFC1921BF /* CloudSchemaSetup.swift */,
+				4759FD1EF9F2789E63B943EE /* Entitlements.swift */,
+				043B0A48256ECB1948D44D11 /* HoraStore.swift */,
+				1E3ABED2F7A0EC3473FBB389 /* Models.swift */,
+				77E6F897539F78DD727691D6 /* Schema.swift */,
+				6D6EDD1FC3A85F0B2840B807 /* StoreMaintenance.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0C73CC067635F8C0E1C906A4 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */,
+				27FD45E8DD185FAA72F544E4 /* SessionController.swift */,
+				342EA5085EE54A2391FB6C49 /* SessionState.swift */,
+				C827F699398245B0F99A2639 /* StartReplacement.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		327093944386F23EF31F8FC1 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				175B56CA89E33E75B6138101 /* Shared.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		32C3F6BE18A9A05265824359 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7237216052D88F5634EA098D /* FocusActivityAttributes.swift */,
+				4E9BC809494FB283D74D62B3 /* HoraIntents.swift */,
+				2CEA14F9F322631CD33CEE08 /* QuickStart.swift */,
+				0FBF8C7765608505D630F1AA /* SessionCommands.swift */,
+				862EBF655D38525E9FCCA0EA /* SharedContainer.swift */,
+				07B125DBDF242094A444CDEC /* WidgetSnapshot.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		34AE6D547094E8D71BC250B7 /* HoraTests */ = {
+			isa = PBXGroup;
+			children = (
+				03A5BB5BF2A08613A1B563E9 /* AlarmTests.swift */,
+				23BCEB94091247C39362A7C2 /* AppModelTests.swift */,
+				161D15A285DDE86B9D080D3B /* BatchThreeTests.swift */,
+				D4900B9A6CF395B7A3780D43 /* CalendarChoiceTests.swift */,
+				0A12D45091B65499B686987C /* CategoryTests.swift */,
+				7102BF89976E3095E23DE9FA /* DataModelTests.swift */,
+				DE57CDF6C3ADA6DC0A234A6B /* ExplainerTests.swift */,
+				1023EA97D0C90D95BFD84CC2 /* FocusFilterTests.swift */,
+				5157CBCA743CE5B11B7267EA /* LayoutTests.swift */,
+				B995BADE36552E98214CD70A /* LearningTests.swift */,
+				9625C9978095AAE99724CB02 /* OneOneTests.swift */,
+				0D8FF56AB5E5444B148B6A07 /* PerformanceTests.swift */,
+				0F04D8E62FCDAF3C50BD8CE2 /* PlacesTests.swift */,
+				86D61F79E53EC14A0BF47ECE /* PrivacyPolicyTests.swift */,
+				7CA69CABA5995BC8E004AA9C /* SessionEngineTests.swift */,
+				0FD55C67D3FE170462B957A9 /* SurfaceTests.swift */,
+				D94DA197C0FDE9CE2FDC392C /* TestSupport.swift */,
+				337E3F85D97979551ADC63FF /* WatchTests.swift */,
+				D610D06EEDAE075B89CA8B06 /* Fixtures */,
+			);
+			path = HoraTests;
+			sourceTree = "<group>";
+		};
+		437CAFD2F3118A144BC338A8 /* WatchShared */ = {
+			isa = PBXGroup;
+			children = (
+				BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */,
+				E691A9BDF25CC5A090F8F763 /* WatchWire.swift */,
+			);
+			path = WatchShared;
+			sourceTree = "<group>";
+		};
+		49BD66D69B8E8F3297E6F060 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				ED7AB6E581B41CE45A7FEEE5 /* RootView.swift */,
+				5F3AE96E418F6138F5D10C9F /* Components */,
+				76E82C5E6D6BD093751A34AE /* Explainers */,
+				F00ED9E438B1BB01680A56F4 /* Focus */,
+				8EDC1035C2F40310E90AC483 /* Insights */,
+				F7ED31A2D17659D5D8181E2C /* Intro */,
+				A932852D4498DD490439EAC7 /* Settings */,
+				9BA6D6D24630B6CBD5EA94C1 /* Summary */,
+				727660C570FB3502CC216512 /* Timers */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5F3AE96E418F6138F5D10C9F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A9820216F4267A732E5EF67E /* AdaptiveLayout.swift */,
+				47B7202AF8B5A8745D276A60 /* CategoryPicker.swift */,
+				CD1CDB89713AF7919F828DC4 /* Design.swift */,
+				48384CB67CCAD68A69C1D3F4 /* MicButton.swift */,
+				22A11295A18069B13FE16DF1 /* PrivateGlyph.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		615B815C46D1593DC9FCF0DB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C952FD4716C626AAA7FE4A0D /* AppIcon.icon */,
+				E2B992DFD2A1DA9AF781F4BE /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		64658D215C1A3067D0A924E6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				933A2C76E461D30A4841247C /* Hora.app */,
+				CFEC390D779F70C8C15F0001 /* HoraTests.xctest */,
+				CC9B0CB898837CBDC78EE6F5 /* HoraUITests.xctest */,
+				675F8FA68A2A601522F5844C /* HoraWatch.app */,
+				7547F4B7F78070994B48BEA5 /* HoraWatchWidgets.appex */,
+				49BEB2483A13B59E3AB87E12 /* HoraWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		727660C570FB3502CC216512 /* Timers */ = {
+			isa = PBXGroup;
+			children = (
+				6DEFF9A56A9167071E6E9B7A /* ActiveSessionCard.swift */,
+				4AF1C7DE491E38483D0A79C2 /* NewTimerSheet.swift */,
+				639BF4CC5DE315848ECB6FE2 /* QuickStartEditor.swift */,
+				C3AB96518CA1B228CCDBAA63 /* ReplaceDialog.swift */,
+				60D4412BC90CD90AD3211F31 /* TimersHomeView.swift */,
+			);
+			path = Timers;
+			sourceTree = "<group>";
+		};
+		76E82C5E6D6BD093751A34AE /* Explainers */ = {
+			isa = PBXGroup;
+			children = (
+				88D76BD99DC1A93102179B14 /* ExplainerViews.swift */,
+			);
+			path = Explainers;
+			sourceTree = "<group>";
+		};
+		832ABC60E39B82F00D4A630E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				471AED3D2423754DF35CFC1E /* AlarmKitScheduler.swift */,
+				9178D2CC8C4ACC1BCD40DA6A /* AlarmService.swift */,
+				668CDB959C3C7C98D9421CCE /* CalendarService.swift */,
+				EE803E856089408C70B38E10 /* LearningService.swift */,
+				85848E7C56E1D8F9BA8CE257 /* LiveActivityService.swift */,
+				03198D14BF0B02A0222070F8 /* LocationService.swift */,
+				F349DCF4D013610C284AD9C4 /* NotificationService.swift */,
+				A458B514E7FDD8F782370732 /* SessionReport.swift */,
+				E38125E275DA59966C82938A /* SpeechService.swift */,
+				6D478EBF6405531489A9A43E /* SuggestionService.swift */,
+				36938CC86FC2F917BDA27BB3 /* SyncMonitor.swift */,
+				71AAB7051FDF6B81067E0040 /* WatchLink.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8EDC1035C2F40310E90AC483 /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				5605D8105B01602654D275E4 /* BreakdownCard.swift */,
+				F24904FB52A29F7BFE334358 /* InsightsView.swift */,
+				7D37A42D9F0422774F3C3908 /* MonthLogView.swift */,
+			);
+			path = Insights;
+			sourceTree = "<group>";
+		};
+		9BA6D6D24630B6CBD5EA94C1 /* Summary */ = {
+			isa = PBXGroup;
+			children = (
+				E4709A351034B5B9BF4B63A2 /* SessionSummaryView.swift */,
+			);
+			path = Summary;
+			sourceTree = "<group>";
+		};
+		A2307673B763130D03E3F283 /* HoraWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				621459FAA2F27A1B68BF2014 /* HoraWatchWidgets.swift */,
+				E823880AC316C3E4E0E823F3 /* PrivacyInfo.xcprivacy */,
+			);
+			path = HoraWatchWidgets;
+			sourceTree = "<group>";
+		};
+		A932852D4498DD490439EAC7 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				EA3D0EAF9E99BBFA0CA637D9 /* CalendarPicker.swift */,
+				F83C1DFC27FD26EF55EB20D7 /* CategoriesView.swift */,
+				51B6BD4188CCE9D59541E138 /* PrivacyPolicyView.swift */,
+				3014988BED804252627C502D /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		AB053C1B4A69083E402AF2FA /* HoraWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				3CDF04C4784E689534EF114C /* FocusLiveActivity.swift */,
+				309A69A95CB7F2F4B4A434BA /* HoraWidgetsBundle.swift */,
+				1145C8956D9E24BEBA75CDC5 /* JustFiveControl.swift */,
+				154348B32B8B4DB172FCEAAA /* PrivacyInfo.xcprivacy */,
+				5216D34B9556065D60ADF70E /* TodayWidget.swift */,
+			);
+			path = HoraWidgets;
+			sourceTree = "<group>";
+		};
+		BA760ADDEFCD4EB67ED3E617 /* Learning */ = {
+			isa = PBXGroup;
+			children = (
+				65E5BC4D4625CF5E6E65F7B9 /* InsightsAggregate.swift */,
+				D2F81760AAD665F48D79B4A2 /* LearningCore.swift */,
+				2F5B768074AC5CFDC58C993B /* MonthLog.swift */,
+				C49AC2D9A6B32C9231896A3A /* Routines.swift */,
+			);
+			path = Learning;
+			sourceTree = "<group>";
+		};
+		C5D5B02DE269ADEA06F4829D /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				D61E6FCE7539523243B7E12D /* privacy-policy.md */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+		CB04796EC13EC602AC3D5CE7 /* Hora */ = {
+			isa = PBXGroup;
+			children = (
+				3478A2F06C36E9AC8B3FC741 /* PrivacyInfo.xcprivacy */,
+				FA7873BE070476C018D14B21 /* App */,
+				0C73CC067635F8C0E1C906A4 /* Engine */,
+				BA760ADDEFCD4EB67ED3E617 /* Learning */,
+				0B3D630BB770FE7A7DAD4CBC /* Models */,
+				615B815C46D1593DC9FCF0DB /* Resources */,
+				832ABC60E39B82F00D4A630E /* Services */,
+				32C3F6BE18A9A05265824359 /* Shared */,
+				49BD66D69B8E8F3297E6F060 /* Views */,
+				437CAFD2F3118A144BC338A8 /* WatchShared */,
+			);
+			path = Hora;
+			sourceTree = "<group>";
+		};
+		CCE1907C0004E0644FD17870 /* HoraWatch */ = {
+			isa = PBXGroup;
+			children = (
+				341176E9AE2E504A1C26AD4B /* Assets.xcassets */,
+				24A5BF8EEA43B65E912793CB /* HoraWatchApp.swift */,
+				7F667D5A848838A795DD4730 /* PrivacyInfo.xcprivacy */,
+				148608CA8CC88356F41D4751 /* WatchClientTransport.swift */,
+				2AF250C5253C7F792F0506BC /* WatchDebugLaunch.swift */,
+				ED4CFC972D13121BC8CDCF62 /* WatchStore.swift */,
+				0FD24F373365689F2D3798A7 /* WatchViews.swift */,
+			);
+			path = HoraWatch;
+			sourceTree = "<group>";
+		};
+		D610D06EEDAE075B89CA8B06 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				F7B873DE8D04BF1D9BC732A2 /* v1-default.store */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		D6B8208C213A2802E98C4BB6 /* HoraUITests */ = {
+			isa = PBXGroup;
+			children = (
+				361224EEF8F874B729C10A23 /* AlarmUITests.swift */,
+				6D3B2FD96342EED644B2B0C6 /* FocusFilterUITests.swift */,
+				3A34039ABF113F2EF5DC99A5 /* FocusFlowUITests.swift */,
+				D6E443402B1318F7211938C6 /* IntroUITests.swift */,
+				8871C3CC21511C855472B32C /* OneOneUITests.swift */,
+				26F828CD90670C5F1BCD0266 /* OpenFeaturesUITests.swift */,
+				32BAD6254BF2FFFD484CF2A7 /* ParkingLotPadUITests.swift */,
+				1ADC51946D23338846A08055 /* PlacesUITests.swift */,
+				12F025F81EC5EB561930B32D /* PrivacyUITests.swift */,
+			);
+			path = HoraUITests;
+			sourceTree = "<group>";
+		};
+		DEF412F33311FAA1387BE8A4 = {
+			isa = PBXGroup;
+			children = (
+				327093944386F23EF31F8FC1 /* Config */,
+				C5D5B02DE269ADEA06F4829D /* docs */,
+				CB04796EC13EC602AC3D5CE7 /* Hora */,
+				34AE6D547094E8D71BC250B7 /* HoraTests */,
+				D6B8208C213A2802E98C4BB6 /* HoraUITests */,
+				CCE1907C0004E0644FD17870 /* HoraWatch */,
+				06AF358B919530B5E289BA58 /* HoraWatchShared */,
+				A2307673B763130D03E3F283 /* HoraWatchWidgets */,
+				AB053C1B4A69083E402AF2FA /* HoraWidgets */,
+				64658D215C1A3067D0A924E6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F00ED9E438B1BB01680A56F4 /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				6DF3244183515E26A2D57B1E /* FocusDial.swift */,
+				2ACA5A7F381EC6F29763ED87 /* FocusSheets.swift */,
+				93D9DB1CC070A2394A6C7A4D /* FocusView.swift */,
+			);
+			path = Focus;
+			sourceTree = "<group>";
+		};
+		F7ED31A2D17659D5D8181E2C /* Intro */ = {
+			isa = PBXGroup;
+			children = (
+				3C0BF6EFDE64A1490ACBF9C8 /* IntroView.swift */,
+				EB2641673F8DA3485BF80087 /* SplashView.swift */,
+			);
+			path = Intro;
+			sourceTree = "<group>";
+		};
+		FA7873BE070476C018D14B21 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AD4A4C5C4F2AEA771BFC7BE9 /* AppModel.swift */,
+				A6EF58EEC258638A5E6A1BA4 /* CalendarPreferences.swift */,
+				7D507EA3E0CC99A525D525C7 /* CalendarProbe.swift */,
+				B16959DD9BC2EFEF483AB96B /* Explainers.swift */,
+				EEF013CD0DA05C06D901F76C /* FocusFilter.swift */,
+				3A59FBC7AA992A8E63E637CF /* HoraApp.swift */,
+				6FE150099A902DA59789BFF9 /* HoraShortcuts.swift */,
+				A286F8E85DD055068484B0EA /* KeyboardCommands.swift */,
+				D5A8B241295B4A7D468706B2 /* PrivacyPolicy.swift */,
+				62A3D2B2F5BD5EBE4DE233CA /* SampleData.swift */,
+				6C172DDB76760E46B1BEE865 /* SyncStatus.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		091934FE1CE67BD514D8749D /* HoraUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9D377FAB32E94D5EB91D7C5 /* Build configuration list for PBXNativeTarget "HoraUITests" */;
+			buildPhases = (
+				6D3AF4F56FCACF787EA1971C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10D28DFA0BC58BD710F04C5 /* PBXTargetDependency */,
+			);
+			name = HoraUITests;
+			packageProductDependencies = (
+			);
+			productName = HoraUITests;
+			productReference = CC9B0CB898837CBDC78EE6F5 /* HoraUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		32569C7EEF4F16F660A22FC0 /* HoraWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6DC47735C3319EEAC36ABEF0 /* Build configuration list for PBXNativeTarget "HoraWatchWidgets" */;
+			buildPhases = (
+				78D666372C664FC2346EC45D /* Sources */,
+				990F0867EAA198C1D134A478 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HoraWatchWidgets;
+			packageProductDependencies = (
+			);
+			productName = HoraWatchWidgets;
+			productReference = 7547F4B7F78070994B48BEA5 /* HoraWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5A66EA20A6CBBEAA266ABE1B /* HoraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 996A3A27DBEFFD5CFF023A6B /* Build configuration list for PBXNativeTarget "HoraTests" */;
+			buildPhases = (
+				A6E84D83FD29614AA95FBE04 /* Sources */,
+				E37DA45D55F95DC9E59C8E9B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				356679E1F7340DB88BA21EAD /* PBXTargetDependency */,
+			);
+			name = HoraTests;
+			packageProductDependencies = (
+			);
+			productName = HoraTests;
+			productReference = CFEC390D779F70C8C15F0001 /* HoraTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6580BC975EDA8DC1BFA83A6E /* Hora */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84061F3B98487B2F2B37C896 /* Build configuration list for PBXNativeTarget "Hora" */;
+			buildPhases = (
+				4E885690A4C8D2A18F95F551 /* Sources */,
+				D560122C6FD0A044B79A6461 /* Resources */,
+				CB16C56D38E3D6F502BF7540 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AE7A6D6107512B5EC0747398 /* PBXTargetDependency */,
+			);
+			name = Hora;
+			packageProductDependencies = (
+			);
+			productName = Hora;
+			productReference = 933A2C76E461D30A4841247C /* Hora.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9A299DE68D1A05045FB8F4A1 /* HoraWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05F03EBED30C4863D51286C3 /* Build configuration list for PBXNativeTarget "HoraWatch" */;
+			buildPhases = (
+				FB19A373074C774D03378824 /* Sources */,
+				DB0736062D14836D1C90F38F /* Resources */,
+				35F302ACFEC638A3D79BB107 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B54AFF17A047383726B034C6 /* PBXTargetDependency */,
+			);
+			name = HoraWatch;
+			packageProductDependencies = (
+			);
+			productName = HoraWatch;
+			productReference = 675F8FA68A2A601522F5844C /* HoraWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A7DF1A5C2556026FB13B0810 /* HoraWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B4C5D228ACB54A4C72660F45 /* Build configuration list for PBXNativeTarget "HoraWidgets" */;
+			buildPhases = (
+				1E92E1C9B69306AAF0DD44C2 /* Sources */,
+				49743BEE94666410963074D6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HoraWidgets;
+			packageProductDependencies = (
+			);
+			productName = HoraWidgets;
+			productReference = 49BEB2483A13B59E3AB87E12 /* HoraWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F57252CD19D38A954643F51D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					091934FE1CE67BD514D8749D = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 6580BC975EDA8DC1BFA83A6E;
+					};
+					32569C7EEF4F16F660A22FC0 = {
+						ProvisioningStyle = Automatic;
+					};
+					5A66EA20A6CBBEAA266ABE1B = {
+						ProvisioningStyle = Automatic;
+					};
+					6580BC975EDA8DC1BFA83A6E = {
+						ProvisioningStyle = Automatic;
+					};
+					9A299DE68D1A05045FB8F4A1 = {
+						ProvisioningStyle = Automatic;
+					};
+					A7DF1A5C2556026FB13B0810 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 016F4C7225BA90BE429B6451 /* Build configuration list for PBXProject "Hora" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DEF412F33311FAA1387BE8A4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 64658D215C1A3067D0A924E6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6580BC975EDA8DC1BFA83A6E /* Hora */,
+				A7DF1A5C2556026FB13B0810 /* HoraWidgets */,
+				9A299DE68D1A05045FB8F4A1 /* HoraWatch */,
+				32569C7EEF4F16F660A22FC0 /* HoraWatchWidgets */,
+				5A66EA20A6CBBEAA266ABE1B /* HoraTests */,
+				091934FE1CE67BD514D8749D /* HoraUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		49743BEE94666410963074D6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8062BFF4D1F7160A5F7F765 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		990F0867EAA198C1D134A478 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9181EBE209FC0C6DBFEEEE1D /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D560122C6FD0A044B79A6461 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				106EB931DA57394A989503A2 /* AppIcon.icon in Resources */,
+				1875454FC5E96BBDB3A1CE1E /* Assets.xcassets in Resources */,
+				2750590F9CAA19BEF1E20493 /* PrivacyInfo.xcprivacy in Resources */,
+				34D05476D175F688378740C0 /* privacy-policy.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB0736062D14836D1C90F38F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1CB31A22CC6E4EF98D55BB7 /* AppIcon.icon in Resources */,
+				055FD8B990301137E085EFDA /* Assets.xcassets in Resources */,
+				5A969101F37E29B58A85EBCC /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E37DA45D55F95DC9E59C8E9B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02F379E01345D3D7A3DA5048 /* v1-default.store in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1E92E1C9B69306AAF0DD44C2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CBAC278A513F7F8235F7AE2B /* Design.swift in Sources */,
+				7E82D754D8B5E06322FA3FF9 /* FocusActivityAttributes.swift in Sources */,
+				ADC280C2C89BFC67CE0DDE00 /* FocusActivityState.swift in Sources */,
+				16D55AEECBC9A229C1D469B6 /* FocusLiveActivity.swift in Sources */,
+				500971AE36B25ED5A99F06E2 /* HoraIntents.swift in Sources */,
+				A4E17B2F46ADC0AD994995A0 /* HoraWidgetsBundle.swift in Sources */,
+				0790EAE2E5B1AB8B93E82CBA /* JustFiveControl.swift in Sources */,
+				3CB5274C75E77520641E96DC /* QuickStart.swift in Sources */,
+				A93911A82D6F912A2A923DA0 /* SessionCommands.swift in Sources */,
+				F0097A21E2427AA8C78CDE5B /* SessionController.swift in Sources */,
+				EE4BAB5E65600A331F26636D /* SessionState.swift in Sources */,
+				3D53EF5BBACABFF0829D675A /* SharedContainer.swift in Sources */,
+				A7968B9095DEEFB9121EE2F6 /* TodayWidget.swift in Sources */,
+				137A590356F1C446BFE24C31 /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E885690A4C8D2A18F95F551 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4D6C1AC8BB5E584D249C14E /* ActiveSessionCard.swift in Sources */,
+				17182192E7E97BA6A951326B /* AdaptiveLayout.swift in Sources */,
+				B012A2C5E020D40521272D4A /* AlarmKitScheduler.swift in Sources */,
+				713540D00DF4945CEFD3A94E /* AlarmService.swift in Sources */,
+				2DCDE7C4D22FDF59237A9960 /* AppModel.swift in Sources */,
+				BB3F7ABA84F49257CE560617 /* BreakdownCard.swift in Sources */,
+				0F4FD53898CA397C5911F96B /* CalendarPicker.swift in Sources */,
+				DB99AC3B985EA6F7B77E4729 /* CalendarPreferences.swift in Sources */,
+				49BC1D5BD4D9B697441F4F64 /* CalendarProbe.swift in Sources */,
+				284B0078B9D7B466B2145688 /* CalendarService.swift in Sources */,
+				D1627468BB14B590C9176F63 /* CategoriesView.swift in Sources */,
+				0A1DAD6D3D1B9BB2007F5C02 /* CategoryPicker.swift in Sources */,
+				040F6AFD26739F4681973585 /* CloudSchemaSetup.swift in Sources */,
+				6EF9572360B0AF14B06C772D /* Design.swift in Sources */,
+				3712099E340423A6676FD2F2 /* Entitlements.swift in Sources */,
+				88A1D9E1A8E63D401C975351 /* ExplainerViews.swift in Sources */,
+				3F8EAC96D028DED7FF85C8D7 /* Explainers.swift in Sources */,
+				2077832D02A59F120ED770BE /* FocusActivityAttributes.swift in Sources */,
+				451804054C8E6AE648718E64 /* FocusActivityState.swift in Sources */,
+				CA276F846A5E2762F8D1E34E /* FocusDial.swift in Sources */,
+				B58AB2FCFED3B928DB37ADB4 /* FocusFilter.swift in Sources */,
+				D6DB42E99DC0E1628708D26A /* FocusSheets.swift in Sources */,
+				A521C5D3D3F89B7C5A6C374B /* FocusView.swift in Sources */,
+				E2BFBB033FB7FB6F79112413 /* HoraApp.swift in Sources */,
+				5154722767D202D1315E3ED2 /* HoraIntents.swift in Sources */,
+				0299C2AE9B726C17E51C07A6 /* HoraShortcuts.swift in Sources */,
+				B40C3D93789C5065037F2396 /* HoraStore.swift in Sources */,
+				428314D014F614676D8D550B /* InsightsAggregate.swift in Sources */,
+				143AFBCDE343985A6178ABA9 /* InsightsView.swift in Sources */,
+				09AF13FD8729C561F77B3B56 /* IntroView.swift in Sources */,
+				64CB90DCEB9872BA4AF7F93F /* KeyboardCommands.swift in Sources */,
+				3313A78C8BCB5BD234F4CE1D /* LearningCore.swift in Sources */,
+				C9768DF8A2FA017492D49309 /* LearningService.swift in Sources */,
+				8493871F02CF5FD6ED32DEC3 /* LiveActivityService.swift in Sources */,
+				448D7C517BD23AED615FEEFD /* LocationService.swift in Sources */,
+				D63744782BB22533861FEA89 /* MicButton.swift in Sources */,
+				559B662DC0E7F4767154F214 /* Models.swift in Sources */,
+				EA2FDED7778FF7ED88AECF50 /* MonthLog.swift in Sources */,
+				FB4AB8BCED43B462CAF35EDC /* MonthLogView.swift in Sources */,
+				F4F577EF501D6A5C6369F93F /* NewTimerSheet.swift in Sources */,
+				82CBE6E93BCD5E6746263E83 /* NotificationService.swift in Sources */,
+				FE90BCF6C7960EC8A5620821 /* PrivacyPolicy.swift in Sources */,
+				6F7E081C0616ED7129A9C3D9 /* PrivacyPolicyView.swift in Sources */,
+				9E53A38A26ED8A6BE0B655D7 /* PrivateGlyph.swift in Sources */,
+				DB481C4BD0AF8A07F0E684AD /* QuickStart.swift in Sources */,
+				18B283CAC94E439A7851B333 /* QuickStartEditor.swift in Sources */,
+				D4038D04D27AF8A6AE054B2F /* ReplaceDialog.swift in Sources */,
+				E01E1398D00F0E65BE0BCB68 /* RootView.swift in Sources */,
+				FADD9F15DA7EBD9CA9EF7DBD /* Routines.swift in Sources */,
+				9243763ECC5595CF79D67176 /* SampleData.swift in Sources */,
+				BEA33A5956BB2E018282055D /* Schema.swift in Sources */,
+				BDE982CE08AC7A1FF62BFE98 /* SessionCommands.swift in Sources */,
+				016EE74E5E4CEAA1B3A0DDCE /* SessionController.swift in Sources */,
+				40402E36EFAC250905DDBD7A /* SessionReport.swift in Sources */,
+				74B40757AED6F5E388987B27 /* SessionState.swift in Sources */,
+				873C0CB44FFE16B512F3A29B /* SessionSummaryView.swift in Sources */,
+				C7FC91E0EEFCF45567CBD26B /* SettingsView.swift in Sources */,
+				14A0812206F4144022892289 /* SharedContainer.swift in Sources */,
+				1B2B128DA0F78C3B0A3A0CF2 /* SpeechService.swift in Sources */,
+				C0A668A482F454D810B88201 /* SplashView.swift in Sources */,
+				F2B91872894096F2373F7EE0 /* StartReplacement.swift in Sources */,
+				17BA0D973687C4C5D8E10D6B /* StoreMaintenance.swift in Sources */,
+				83B0E7721961DF5D8CCEC1A1 /* SuggestionService.swift in Sources */,
+				98A604D5AAD5AF4EAA888F28 /* SyncMonitor.swift in Sources */,
+				F4CE384386093401AD9AD883 /* SyncStatus.swift in Sources */,
+				237322E356B08696B28BE25A /* TimersHomeView.swift in Sources */,
+				E3C7093EA41C624E27FC680C /* WatchFace.swift in Sources */,
+				3ACDAE22B8333BD6E0540A57 /* WatchLink.swift in Sources */,
+				7E49334E70B2401FD49E0405 /* WatchWire.swift in Sources */,
+				B763F1439CEBF523F37BE75C /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D3AF4F56FCACF787EA1971C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DFD2FFFA04402DA85D04CA75 /* AlarmUITests.swift in Sources */,
+				13F982553B7485C6E899D3C4 /* FocusFilterUITests.swift in Sources */,
+				74D2E34F8F1E9D06DF717E19 /* FocusFlowUITests.swift in Sources */,
+				9FBC1C2212D5C2D1F793AF8F /* IntroUITests.swift in Sources */,
+				CF11DA05A6B8646925FDF64B /* OneOneUITests.swift in Sources */,
+				E5C83F964E13D308AAF3A5EF /* OpenFeaturesUITests.swift in Sources */,
+				4258BEF27A28079B32CFFACD /* ParkingLotPadUITests.swift in Sources */,
+				50B41E740D70F44982D8858F /* PlacesUITests.swift in Sources */,
+				8347F410079637CD904E0AC6 /* PrivacyUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		78D666372C664FC2346EC45D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F309D0CC40C8BC939127C53 /* Design.swift in Sources */,
+				95A1A65645CFBF253DF8B9B2 /* FocusActivityState.swift in Sources */,
+				C00C44F217D275313697FC13 /* FocusDial.swift in Sources */,
+				3A70F9893E96E3DD89E3BDAA /* HoraWatchWidgets.swift in Sources */,
+				C2489591EF5EBD0272D615E6 /* SessionState.swift in Sources */,
+				2AE46D8906AE6A89BCF0794F /* SharedContainer.swift in Sources */,
+				5759F0073B8EAC26FFEA4C77 /* WatchContextFile.swift in Sources */,
+				8372CFAC396645755B61B4EE /* WatchDial.swift in Sources */,
+				6112B81185CE67E2AF7DA68D /* WatchFace.swift in Sources */,
+				BA07CEED2EA01E5C725807DC /* WatchWire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6E84D83FD29614AA95FBE04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7027CD19F52F167F624F89B4 /* AlarmTests.swift in Sources */,
+				08C303530F093F4FEACCD9FB /* AppModelTests.swift in Sources */,
+				8084F7CE92A40299CD3918C9 /* BatchThreeTests.swift in Sources */,
+				0EE097E9F1075A501D58A4BA /* CalendarChoiceTests.swift in Sources */,
+				231D888B8CB66322B6E422DD /* CategoryTests.swift in Sources */,
+				1EE4ECC98619379D93DD268F /* DataModelTests.swift in Sources */,
+				98965722A1F4C72C68DE5D76 /* ExplainerTests.swift in Sources */,
+				3B15992D4B61548267BEE3B8 /* FocusFilterTests.swift in Sources */,
+				82AE0DA24455AA242DBE79F4 /* LayoutTests.swift in Sources */,
+				1A3E192FA1595C89A856BE89 /* LearningTests.swift in Sources */,
+				71E5597266BB374C6283A03E /* OneOneTests.swift in Sources */,
+				A1C103A6217FEB9E06A6329E /* PerformanceTests.swift in Sources */,
+				AFC320A308F44C4C5C909922 /* PlacesTests.swift in Sources */,
+				BE8B202C261A8945B1B2047A /* PrivacyPolicyTests.swift in Sources */,
+				861A4477A3A3D8BB5A44A753 /* SessionEngineTests.swift in Sources */,
+				BA0BA75297034F7B6919E199 /* SurfaceTests.swift in Sources */,
+				7CC776D1E5DD110F4E3AA348 /* TestSupport.swift in Sources */,
+				FB0AFE35EE291410A75EE8F3 /* WatchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB19A373074C774D03378824 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA02AAF071EA819C1ED3965F /* Design.swift in Sources */,
+				68E5225829C378797A85FEF3 /* FocusActivityState.swift in Sources */,
+				DB5776F35B81706FF9A1BFE5 /* FocusDial.swift in Sources */,
+				317A1ED8EB4320805A50EDD2 /* HoraWatchApp.swift in Sources */,
+				D7BBAF42CDFDEBCC6BA873EE /* SessionState.swift in Sources */,
+				EB5523938F41F80E39F654CE /* SharedContainer.swift in Sources */,
+				16F9D70C7AFC515F3621F8F6 /* WatchClientTransport.swift in Sources */,
+				15B0791F25A7BB9EF2DCE015 /* WatchContextFile.swift in Sources */,
+				3509B74345AFB0FD9E8E93FC /* WatchDebugLaunch.swift in Sources */,
+				A152AFE13831DE6E0668030F /* WatchDial.swift in Sources */,
+				E887BD5F8B77BE7E4A8BF5C0 /* WatchFace.swift in Sources */,
+				F6C3614E9E142B5FE7A48700 /* WatchStore.swift in Sources */,
+				53C72AEE7CE063D7FE0BA4EB /* WatchViews.swift in Sources */,
+				89989177DF49A2A8B9285A15 /* WatchWire.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		356679E1F7340DB88BA21EAD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6580BC975EDA8DC1BFA83A6E /* Hora */;
+			targetProxy = 261304851C768CAA29D0B62E /* PBXContainerItemProxy */;
+		};
+		AE7A6D6107512B5EC0747398 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A7DF1A5C2556026FB13B0810 /* HoraWidgets */;
+			targetProxy = ED1C501EDCCF6DC165AABFC3 /* PBXContainerItemProxy */;
+		};
+		B10D28DFA0BC58BD710F04C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6580BC975EDA8DC1BFA83A6E /* Hora */;
+			targetProxy = 19CBDBDDAB9FA6CA443DE912 /* PBXContainerItemProxy */;
+		};
+		B54AFF17A047383726B034C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32569C7EEF4F16F660A22FC0 /* HoraWatchWidgets */;
+			targetProxy = 6E462B107FDBF9EBE515B419 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		261DD9526D288C6A1B1921F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.Tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hora.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hora";
+			};
+			name = Release;
+		};
+		2F6577E004883DF813209D84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.UITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hora;
+			};
+			name = Debug;
+		};
+		305B6A5AD8A006C9AA04A2E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.UITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hora;
+			};
+			name = Release;
+		};
+		39FC5C08412808BABFE34C0F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.Tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hora.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hora";
+			};
+			name = Debug;
+		};
+		3FAFC3C792DBCB4BFFF0CEAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Hora.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				HORA_CLOUDKIT_CONTAINER = iCloud.eu.aquark.hora;
+				HORA_PRIVACY_CONTACT = "jchr2001@gmail.com";
+				HORA_PRIVACY_URL = "https://horaapp.pages.dev/privacy";
+				HORA_PUBLISHER_NAME = "Ioannis Christofilogiannis";
+				INFOPLIST_FILE = "Config/Hora-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "To let you choose which calendar your sessions go to, Hora needs to see your calendars' names. It reads calendar names only and never reads your events.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Hora can add finished focus sessions to your calendar. It only writes new events and never reads your existing calendar.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Hora takes one location reading (to about 100 m) when you add a place or open Places, and, with place learning on, when a session starts, so sessions are filed under places like Home or Library. Places are kept on your device, or in your own private iCloud if you turn on iCloud sync, and you can delete them any time.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Hora uses the microphone only while you hold the mic button, to turn what you say into a timer name or note. Audio is processed on your device and is never sent anywhere.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Hora turns short spoken phrases into text using on-device recognition only. What you say is never sent anywhere.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora;
+				PRODUCT_NAME = Hora;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		51F8A5DCF076DDCF6C95E294 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/HoraWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HoraWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.Widgets;
+				PRODUCT_NAME = HoraWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F37F5343326AF952F67DB16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 175B56CA89E33E75B6138101 /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A90C6226F35357EABC1768FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 175B56CA89E33E75B6138101 /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AA6E8BB400EF5815D4E2A7E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/HoraWatch.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.aquark.hora;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp;
+				PRODUCT_NAME = HoraWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		AE994748267B6DA26290CB66 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/HoraWatchWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HoraWatchWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp.Widgets;
+				PRODUCT_NAME = HoraWatchWidgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		B9EB6CC9B3326F4A3275D7F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/HoraWatchWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HoraWatchWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp.Widgets;
+				PRODUCT_NAME = HoraWatchWidgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		C0363042899E55FD84D68890 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/HoraWidgets.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HoraWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.Widgets;
+				PRODUCT_NAME = HoraWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CBF54B24E7A6E195C232B9F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/HoraWatch.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.aquark.hora;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp;
+				PRODUCT_NAME = HoraWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		CDDBBE76733C7D56DBFFB388 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Hora.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				HORA_CLOUDKIT_CONTAINER = iCloud.eu.aquark.hora;
+				HORA_PRIVACY_CONTACT = "jchr2001@gmail.com";
+				HORA_PRIVACY_URL = "https://horaapp.pages.dev/privacy";
+				HORA_PUBLISHER_NAME = "Ioannis Christofilogiannis";
+				INFOPLIST_FILE = "Config/Hora-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Hora;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "To let you choose which calendar your sessions go to, Hora needs to see your calendars' names. It reads calendar names only and never reads your events.";
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Hora can add finished focus sessions to your calendar. It only writes new events and never reads your existing calendar.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Hora takes one location reading (to about 100 m) when you add a place or open Places, and, with place learning on, when a session starts, so sessions are filed under places like Home or Library. Places are kept on your device, or in your own private iCloud if you turn on iCloud sync, and you can delete them any time.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Hora uses the microphone only while you hold the mic button, to turn what you say into a timer name or note. Audio is processed on your device and is never sent anywhere.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Hora turns short spoken phrases into text using on-device recognition only. What you say is never sent anywhere.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora;
+				PRODUCT_NAME = Hora;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		016F4C7225BA90BE429B6451 /* Build configuration list for PBXProject "Hora" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F37F5343326AF952F67DB16 /* Debug */,
+				A90C6226F35357EABC1768FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		05F03EBED30C4863D51286C3 /* Build configuration list for PBXNativeTarget "HoraWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CBF54B24E7A6E195C232B9F1 /* Debug */,
+				AA6E8BB400EF5815D4E2A7E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6DC47735C3319EEAC36ABEF0 /* Build configuration list for PBXNativeTarget "HoraWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE994748267B6DA26290CB66 /* Debug */,
+				B9EB6CC9B3326F4A3275D7F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		84061F3B98487B2F2B37C896 /* Build configuration list for PBXNativeTarget "Hora" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CDDBBE76733C7D56DBFFB388 /* Debug */,
+				3FAFC3C792DBCB4BFFF0CEAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		996A3A27DBEFFD5CFF023A6B /* Build configuration list for PBXNativeTarget "HoraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39FC5C08412808BABFE34C0F /* Debug */,
+				261DD9526D288C6A1B1921F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9D377FAB32E94D5EB91D7C5 /* Build configuration list for PBXNativeTarget "HoraUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F6577E004883DF813209D84 /* Debug */,
+				305B6A5AD8A006C9AA04A2E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B4C5D228ACB54A4C72660F45 /* Build configuration list for PBXNativeTarget "HoraWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				51F8A5DCF076DDCF6C95E294 /* Debug */,
+				C0363042899E55FD84D68890 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F57252CD19D38A954643F51D /* Project object */;
+}

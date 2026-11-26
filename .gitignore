@@ -1,0 +1,18 @@
+build/
+DerivedData/
+*.xcresult
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# Machine-specific signing settings and the owner's release notes
+Config/Local.xcconfig
+docs/release-checklist.md
+docs/app-store-listing.md

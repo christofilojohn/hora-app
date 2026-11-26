@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hora: honest timers for iPhone and iPad</title>
+<meta name="description" content="Hora is a calm focus timer for brains that lose track of time. See time shrink, run over without guilt, and keep an honest log. Free, with no accounts and no tracking.">
+<meta property="og:title" content="Hora: honest timers">
+<meta property="og:description" content="A calm focus timer for brains that lose track of time. Free, private, for iPhone and iPad.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6836967851">
+<style>
+  :root {
+    --indigo-1: #342c8c; --indigo-2: #6c66d9; --coral: #ff8360; --amber: #ffb84d;
+    --bg: #ffffff; --bg-soft: #f4f4f9; --card: #ffffff; --line: #e4e4ee;
+    --ink: #14131f; --ink-soft: #5a586b; --link: #5149d6;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0e17; --bg-soft: #16151f; --card: #1c1b27; --line: #2c2a3b;
+            --ink: #f3f2f8; --ink-soft: #a9a7ba; --link: #a6a1ff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+         color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
+        border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+  .brand img { width: 30px; height: 30px; border-radius: 7px; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--ink-soft); }
+  @media (max-width: 560px) { nav ul li.opt { display: none; } }
+
+  .hero { position: relative; overflow: hidden; color: #fff;
+          background: radial-gradient(1200px 600px at 85% -10%, rgba(255,131,96,.45), transparent 60%),
+                      radial-gradient(900px 500px at -10% 110%, rgba(90,220,255,.28), transparent 60%),
+                      linear-gradient(160deg, var(--indigo-1), var(--indigo-2)); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-top: 84px; padding-bottom: 0; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--amber); }
+  .hero h1 { font-size: clamp(54px, 9vw, 92px); line-height: 1; margin: 14px 0 18px; letter-spacing: -.02em; }
+  .hero p.lead { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.4; max-width: 30em; margin: 0 0 28px; color: rgba(255,255,255,.92); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 13px; font-weight: 650; font-size: 16px; }
+  .btn.primary { background: #fff; color: #1b1840; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.45); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(1.06); }
+  .fine { font-size: 14px; color: rgba(255,255,255,.75); margin: 0 0 56px; }
+  .phones { position: relative; height: 560px; align-self: end; }
+  .phone { position: absolute; width: 250px; border-radius: 38px; border: 8px solid #101018; background: #101018;
+           box-shadow: 0 30px 70px rgba(10,8,40,.5); overflow: hidden; }
+  .phone img { border-radius: 30px; }
+  .phones .a { left: 4%; top: 40px; transform: rotate(-5deg); }
+  .phones .b { right: 2%; top: 0; transform: rotate(4deg); }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-top: 56px; }
+    .phones { height: 420px; max-width: 460px; width: 100%; margin: 0 auto; }
+    .phone { width: 200px; border-radius: 32px; } .phone img { border-radius: 24px; }
+  }
+
+  section { padding: 84px 0; }
+  section.soft { background: var(--bg-soft); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); }
+  h2 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -.015em; margin: 10px 0 14px; max-width: 18em; }
+  .sub { color: var(--ink-soft); max-width: 40em; margin: 0 0 36px; font-size: 18px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .card .tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .card h3 { font-size: 20px; margin: 8px 0 6px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .t1 { color: #6c66d9; } .t2 { color: #e8622f; } .t3 { color: #0b9f8d; } .t4 { color: #c2389a; } .t5 { color: #2f7de0; } .t6 { color: #c98a00; }
+
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+  figure { margin: 0; }
+  figure .frame { border-radius: 30px; border: 7px solid #101018; background: #101018; overflow: hidden;
+                  box-shadow: 0 18px 40px rgba(20,18,60,.18); }
+  figure .frame img { border-radius: 23px; width: 100%; }
+  figcaption { font-size: 15px; color: var(--ink-soft); margin-top: 12px; text-align: center; }
+  .ipad { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .ipad { grid-template-columns: 1fr; } }
+  .ipad .frame { border-radius: 26px; } .ipad .frame img { border-radius: 19px; }
+
+  .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 800px) { .privacy { grid-template-columns: 1fr; gap: 12px; } }
+  .privacy ul { margin: 0; padding: 0; list-style: none; }
+  .privacy li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .privacy li:last-child { border-bottom: 0; }
+  .privacy li strong { display: block; }
+  .privacy li span { color: var(--ink-soft); font-size: 16px; }
+
+  .closing { text-align: center; color: #fff; background: linear-gradient(160deg, var(--indigo-1), var(--indigo-2)); }
+  .closing img { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 18px; box-shadow: 0 16px 40px rgba(10,8,40,.4); }
+  .closing h2 { margin-left: auto; margin-right: auto; }
+  .closing p { color: rgba(255,255,255,.88); margin: 0 auto 26px; max-width: 34em; }
+  .closing .cta { justify-content: center; margin: 0; }
+
+  footer { padding: 28px 0 40px; font-size: 14px; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer nav, footer ul { all: unset; }
+  footer .links { display: flex; gap: 20px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt="">Hora</a>
+    <ul>
+      <li class="opt"><a href="#features">Features</a></li>
+      <li class="opt"><a href="#screens">Screens</a></li>
+      <li class="opt"><a href="#new">What's new</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="privacy">Policy</a></li>
+      <li><a href="support">Support</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Focus timer for iPhone and iPad</div>
+      <h1>Hora</h1>
+      <p class="lead">Honest timers for brains that lose track of time. Watch time shrink, run over without guilt, and keep a log that tells the truth.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://apps.apple.com/app/hora-honest-timers/id6836967851">Download on the App Store</a>
+        <a class="btn ghost" href="#features">See what it does</a>
+      </div>
+      <p class="fine">Free. No account, no ads, no tracking.</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone a"><img src="img/focus.webp" alt="" width="600" height="1304"></div>
+      <div class="phone b"><img src="img/card.webp" alt="" width="600" height="1304"></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">What it does</div>
+    <h2>Built for how focus really goes</h2>
+    <p class="sub">Plans slip, thoughts interrupt, and breaks happen. Hora works with that instead of pretending it doesn't.</p>
+    <div class="grid">
+      <div class="card"><div class="tag t1">See it</div><h3>Time you can see</h3><p>A shrinking disc shows how much is left at a glance, on screen, on the Lock Screen and in the Dynamic Island.</p></div>
+      <div class="card"><div class="tag t2">Run over</div><h3>Overtime is fine</h3><p>No hard stop at zero. The timer keeps counting, and an optional alarm tells you the plan is up.</p></div>
+      <div class="card"><div class="tag t3">Break it up</div><h3>Split into parts</h3><p>Lap a session into named parts, and park stray thoughts by typing or speaking so they stop circling.</p></div>
+      <div class="card"><div class="tag t4">Keep it</div><h3>Logged to your calendar</h3><p>Each session can be saved as one calendar event with its real start, finish, pauses and parts.</p></div>
+      <div class="card"><div class="tag t5">Learn</div><h3>Plans that match reality</h3><p>Hora learns how long things really take you, shows your best days and hours, and can nudge you at your usual time.</p></div>
+      <div class="card"><div class="tag t6">Yours</div><h3>Colours, places, privacy</h3><p>Categories you colour yourself, places you name, and private timers that hide their name outside the app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="screens">
+  <div class="wrap">
+    <div class="eyebrow">On iPhone and iPad</div>
+    <h2>One timer, everywhere you look</h2>
+    <p class="sub">Start in a tap, glance at the countdown, and review the month when you want the bigger picture.</p>
+    <div class="shots">
+      <figure><div class="frame"><img loading="lazy" src="img/overtime.webp" alt="A timer running past its plan, showing plus three minutes of overtime" width="600" height="1304"></div><figcaption>Overtime, counted honestly</figcaption></figure>
+      <figure><div class="frame"><img loading="lazy" src="img/summary.webp" alt="A finished session with focused time, pauses and a calendar confirmation" width="600" height="1304"></div><figcaption>What actually happened</figcaption></figure>
+      <figure><div class="frame"><img loading="lazy" src="img/insights.webp" alt="A chart of average focus by weekday" width="600" height="1304"></div><figcaption>Your best days</figcaption></figure>
+      <figure><div class="frame"><img loading="lazy" src="img/month.webp" alt="A month calendar shaded by focus time with a day's sessions listed" width="600" height="1304"></div><figcaption>The month at a glance</figcaption></figure>
+    </div>
+    <div class="ipad">
+      <figure><div class="frame"><img loading="lazy" src="img/ipad_focus.webp" alt="Hora's timer on iPad with parts and parked thoughts beside the dial" width="1000" height="1333"></div><figcaption>Room for the dial, parts and notes on iPad</figcaption></figure>
+      <figure><div class="frame"><img loading="lazy" src="img/ipad_card.webp" alt="Hora's timers screen on iPad with the running timer on top" width="1000" height="1333"></div><figcaption>Every timer on one screen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap privacy">
+    <div>
+      <div class="eyebrow">Private by design</div>
+      <h2>Your time is your business</h2>
+      <p class="sub">Hora has no server. What you do in it stays on your device unless you choose an Apple service such as iCloud sync.</p>
+      <p><a href="privacy">Read the full privacy policy</a></p>
+    </div>
+    <ul>
+      <li><strong>No account, no analytics, no ads</strong><span>There is nothing to sign up for and nothing watching you.</span></li>
+      <li><strong>Learning happens on your device</strong><span>Patterns, estimates and suggestions are worked out locally.</span></li>
+      <li><strong>Permissions are optional</strong><span>Calendar, microphone, location, notifications and alarms are each asked for only when you use them.</span></li>
+      <li><strong>Sync is your own iCloud</strong><span>Off by default. When on, your history goes to your private iCloud, which we cannot see.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="soft" id="new">
+  <div class="wrap privacy">
+    <div>
+      <div class="eyebrow">What's new</div>
+      <h2>Version 1.1</h2>
+      <p class="sub">The first update: alarms you set per timer, and a quicker way to move on to the next thing.</p>
+    </div>
+    <ul>
+      <li><strong>An alarm per timer</strong><span>Each timer can ring like an alarm, stay quiet, or follow your setting. Flip it for the running timer with the bell.</span></li>
+      <li><strong>Start the next timer straight away</strong><span>Start a new timer while one is running: one quick question, and the finished one is saved as usual.</span></li>
+      <li><strong>Siri, Shortcuts and widgets keep up</strong><span>They can start a timer while another runs; the running one is saved first.</span></li>
+      <li><strong>A clearer first run</strong><span>The introduction now asks whether timers should ring like an alarm.</span></li>
+      <li><strong>An icon for every look</strong><span>Dark, clear and tinted Home Screen styles each get their own version of the icon.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="img/icon.png" alt="Hora app icon" width="96" height="96">
+    <h2>Honest timers</h2>
+    <p>Free for iPhone and iPad.</p>
+    <div class="cta"><a class="btn primary" href="https://apps.apple.com/app/hora-honest-timers/id6836967851">Download on the App Store</a><a class="btn ghost" href="support">Get in touch</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Ioannis Christofilogiannis</div>
+    <div class="links"><a href="privacy">Privacy Policy</a><a href="support">Support</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
