@@ -6,6 +6,11 @@ The one source for the website's update history. Newest first. After editing, ru
 Format: `## <version> · <when>` then one summary line, then `- **Title**: detail` items.
 Put `draft` in place of `<when>` to keep an entry off the website until it ships.
 
+## 1.2.1 · draft
+A fix for Apple Watch.
+
+- **Apple Watch fix**: the watch app no longer closes when you start, pause or finish a timer from your wrist.
+
 ## 1.2 · draft
 One timer on every device.
 

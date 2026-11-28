@@ -40,12 +40,21 @@ final class WatchClientTransport {
         guard let data = WatchWire.encode(command) else { return }
         let done = WatchMainBox(reply)
         let failed = WatchMainBox<Void>({ _ in fallback() })
-        session.sendMessageData(data, replyHandler: { answer in
+        session.sendMessageData(data, replyHandler: Self.replyHandler(done), errorHandler: Self.errorHandler(failed))
+    }
+
+    /// WatchConnectivity calls these on its own queue. They are built outside the main actor
+    /// on purpose: a closure written inside `send` would be main-actor isolated, and Swift
+    /// stops the app when such a closure runs on another queue.
+    nonisolated private static func replyHandler(_ done: WatchMainBox<WatchReply?>) -> @Sendable (Data) -> Void {
+        { answer in
             let decoded = WatchWire.decode(WatchReply.self, from: answer)
             Task { @MainActor in done.call(decoded) }
-        }, errorHandler: { _ in
-            Task { @MainActor in failed.call(()) }
-        })
+        }
+    }
+
+    nonisolated private static func errorHandler(_ failed: WatchMainBox<Void>) -> @Sendable (any Error) -> Void {
+        { _ in Task { @MainActor in failed.call(()) } }
     }
 
     func queue(_ command: WatchCommand) {

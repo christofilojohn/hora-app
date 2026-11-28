@@ -102,7 +102,7 @@ nonisolated struct WatchPushGate: Sendable {
 final class WatchLink: SessionObserver {
     /// Whether this build embeds the Apple Watch app (the `HoraWatch` dependency in
     /// project.yml). Off: nothing in the iPhone app mentions the watch. Flip both together.
-    nonisolated static let shipsWatchApp = false
+    nonisolated static let shipsWatchApp = true
 
     private weak var model: AppModel?
     private let transport: any WatchTransport

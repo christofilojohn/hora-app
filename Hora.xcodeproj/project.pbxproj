@@ -1257,7 +1257,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				HORA_CLOUDKIT_CONTAINER = iCloud.eu.aquark.hora;
 				HORA_PRIVACY_CONTACT = "jchr2001@gmail.com";
@@ -1279,7 +1279,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora;
 				PRODUCT_NAME = Hora;
 				SDKROOT = iphoneos;
@@ -1293,12 +1293,12 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.Widgets;
 				PRODUCT_NAME = HoraWidgets;
 				SDKROOT = iphoneos;
@@ -1446,13 +1446,13 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatch.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.aquark.hora;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp;
 				PRODUCT_NAME = HoraWatch;
 				SDKROOT = watchos;
@@ -1468,12 +1468,12 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatchWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWatchWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp.Widgets;
 				PRODUCT_NAME = HoraWatchWidgets;
 				SDKROOT = watchos;
@@ -1489,12 +1489,12 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatchWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWatchWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp.Widgets;
 				PRODUCT_NAME = HoraWatchWidgets;
 				SDKROOT = watchos;
@@ -1510,12 +1510,12 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.Widgets;
 				PRODUCT_NAME = HoraWidgets;
 				SDKROOT = iphoneos;
@@ -1532,13 +1532,13 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatch.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.aquark.hora;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora.watchkitapp;
 				PRODUCT_NAME = HoraWatch;
 				SDKROOT = watchos;
@@ -1557,7 +1557,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				HORA_CLOUDKIT_CONTAINER = iCloud.eu.aquark.hora;
 				HORA_PRIVACY_CONTACT = "jchr2001@gmail.com";
@@ -1579,7 +1579,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.aquark.hora;
 				PRODUCT_NAME = Hora;
 				SDKROOT = iphoneos;
