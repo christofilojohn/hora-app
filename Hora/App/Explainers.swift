@@ -157,7 +157,7 @@ enum ExplainerCatalogue {
                   body: "In iOS Settings → Focus, pick a Focus, then Add Filter → Hora. While it's on, Hora can switch the alarm and suggestions, and start new timers private or in a category."),
         Explainer(id: .watch, group: .extras, hue: 5, art: .symbol("applewatch"),
                   title: "On your wrist",
-                  body: "With Hora on your Apple Watch, the running timer is on your wrist: pause, split, finish, or start a timer. Your iPhone keeps the session; the watch needs it nearby."),
+                  body: "The running timer is on your wrist: pause, split, finish or start one. Your iPhone keeps the session. A timer that rings also rings on your watch once you've opened Hora there."),
         Explainer(id: .location, group: .learningAndPrivacy, hue: 7, art: .symbol("mappin.and.ellipse"),
                   title: "Learn where you focus best",
                   body: "One reading, to about 100 m, as a session starts or when you add a place, never tracking. Kept on \(DeviceNoun.this), or in your private iCloud with sync on. Delete it any time.",

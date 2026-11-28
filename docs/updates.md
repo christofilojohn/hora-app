@@ -7,9 +7,10 @@ Format: `## <version> · <when>` then one summary line, then `- **Title**: detai
 Put `draft` in place of `<when>` to keep an entry off the website until it ships.
 
 ## 1.2.1 · draft
-A fix for Apple Watch.
+Apple Watch: a fix and an alarm.
 
 - **Apple Watch fix**: the watch app no longer closes when you start, pause or finish a timer from your wrist.
+- **Alarm on your wrist**: a timer that rings also rings on your Apple Watch, once Hora has been open on the watch during it.
 
 ## 1.2 · draft
 One timer on every device.

@@ -15,8 +15,8 @@ W, H = 1320, 2868
 ROUNDED = "/System/Library/Fonts/SFNSRounded.ttf"
 
 SLIDES = [
-    dict(shot="focus", title="See time,\nnot just numbers",
-         sub="A shrinking disc makes every minute visible.",
+    dict(shot="focus", title="Keep track\nof time",
+         sub="For people who lose track of it.",
          top=(108, 92, 255), bottom=(54, 176, 255), blobs=[(255, 120, 220), (90, 240, 230)]),
     dict(shot="card", title="Start in\none tap",
          sub="Quick starts you can edit. Your running timer stays on top.",
@@ -71,7 +71,7 @@ DUO_SLIDES = [
 # iPad 13" (portrait, 2064x2752), required for a universal app.
 IPAD_W, IPAD_H = 2064, 2752
 IPAD_SLIDES = [
-    dict(shot="ipad_focus", title="See time,\nnot just numbers", sub="A shrinking disc makes every minute visible.",
+    dict(shot="ipad_focus", title="Keep track\nof time", sub="For people who lose track of it.",
          top=(108, 92, 255), bottom=(54, 176, 255), blobs=[(255, 120, 220), (90, 240, 230)]),
     dict(shot="ipad_card", title="Start in\none tap", sub="Quick starts, your cards and the running timer on one screen.",
          top=(18, 190, 170), bottom=(40, 120, 235), blobs=[(170, 255, 150), (120, 110, 255)]),
@@ -172,7 +172,7 @@ def phone(shot_path, width):
 
 def lockup(img, x, y, size=120):
     """The app icon and name, for the first slide of each set."""
-    icon_path = Path(__file__).resolve().parent.parent / "Hora/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    icon_path = Path(__file__).resolve().parent.parent / "docs/icon-candidates/candidate-A-past-the-mark.png"
     icon = Image.open(icon_path).convert("RGBA").resize((size, size), Image.LANCZOS)
     mask = rounded_mask((size * 4, size * 4), int(size * 4 * 0.2237)).resize((size, size), Image.LANCZOS)
     img.paste(icon, (x, y), mask)

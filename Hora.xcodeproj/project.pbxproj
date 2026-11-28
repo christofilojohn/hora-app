@@ -44,6 +44,7 @@
 		284B0078B9D7B466B2145688 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CDB959C3C7C98D9421CCE /* CalendarService.swift */; };
 		2AE46D8906AE6A89BCF0794F /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 862EBF655D38525E9FCCA0EA /* SharedContainer.swift */; };
 		2DCDE7C4D22FDF59237A9960 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4A4C5C4F2AEA771BFC7BE9 /* AppModel.swift */; };
+		2F091969110CE8BACCA3F560 /* WatchAlarm.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88B82D3C47877905C4F4E57 /* WatchAlarm.swift */; };
 		2F309D0CC40C8BC939127C53 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD1CDB89713AF7919F828DC4 /* Design.swift */; };
 		317A1ED8EB4320805A50EDD2 /* HoraWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A5BF8EEA43B65E912793CB /* HoraWatchApp.swift */; };
 		3313A78C8BCB5BD234F4CE1D /* LearningCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F81760AAD665F48D79B4A2 /* LearningCore.swift */; };
@@ -64,6 +65,7 @@
 		451804054C8E6AE648718E64 /* FocusActivityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AFBE8A58A38E5C76E35B0D /* FocusActivityState.swift */; };
 		49BC1D5BD4D9B697441F4F64 /* CalendarProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D507EA3E0CC99A525D525C7 /* CalendarProbe.swift */; };
 		4C380BEF4EEED5FF8BB1DDA2 /* HoraWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 49BEB2483A13B59E3AB87E12 /* HoraWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4D2FD142F4905DCCC7D704F1 /* WatchAlarmPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D9E03EED4379BD0E7D872 /* WatchAlarmPlan.swift */; };
 		500971AE36B25ED5A99F06E2 /* HoraIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9BC809494FB283D74D62B3 /* HoraIntents.swift */; };
 		50B41E740D70F44982D8858F /* PlacesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ADC51946D23338846A08055 /* PlacesUITests.swift */; };
 		5154722767D202D1315E3ED2 /* HoraIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9BC809494FB283D74D62B3 /* HoraIntents.swift */; };
@@ -85,6 +87,7 @@
 		7CC776D1E5DD110F4E3AA348 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94DA197C0FDE9CE2FDC392C /* TestSupport.swift */; };
 		7E49334E70B2401FD49E0405 /* WatchWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = E691A9BDF25CC5A090F8F763 /* WatchWire.swift */; };
 		7E82D754D8B5E06322FA3FF9 /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7237216052D88F5634EA098D /* FocusActivityAttributes.swift */; };
+		805E7ED46E16D17C4D004F4B /* WatchAlarmPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D9E03EED4379BD0E7D872 /* WatchAlarmPlan.swift */; };
 		8084F7CE92A40299CD3918C9 /* BatchThreeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161D15A285DDE86B9D080D3B /* BatchThreeTests.swift */; };
 		82AE0DA24455AA242DBE79F4 /* LayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5157CBCA743CE5B11B7267EA /* LayoutTests.swift */; };
 		82CBE6E93BCD5E6746263E83 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F349DCF4D013610C284AD9C4 /* NotificationService.swift */; };
@@ -146,6 +149,7 @@
 		DC02B8FB2E627CFD41E9A542 /* WatchIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B190BD7AC4875C4D4D71BE0C /* WatchIntents.swift */; };
 		DFD2FFFA04402DA85D04CA75 /* AlarmUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361224EEF8F874B729C10A23 /* AlarmUITests.swift */; };
 		E01E1398D00F0E65BE0BCB68 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7AB6E581B41CE45A7FEEE5 /* RootView.swift */; };
+		E215453CC927B4553E57EF38 /* WatchAlarmPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D9E03EED4379BD0E7D872 /* WatchAlarmPlan.swift */; };
 		E2BFBB033FB7FB6F79112413 /* HoraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A59FBC7AA992A8E63E637CF /* HoraApp.swift */; };
 		E3C7093EA41C624E27FC680C /* WatchFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */; };
 		E4D6C1AC8BB5E584D249C14E /* ActiveSessionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DEFF9A56A9167071E6E9B7A /* ActiveSessionCard.swift */; };
@@ -297,6 +301,7 @@
 		51B6BD4188CCE9D59541E138 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
 		5216D34B9556065D60ADF70E /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
 		5605D8105B01602654D275E4 /* BreakdownCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakdownCard.swift; sourceTree = "<group>"; };
+		591D9E03EED4379BD0E7D872 /* WatchAlarmPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAlarmPlan.swift; sourceTree = "<group>"; };
 		59771A862F0C5A54E5A72B82 /* SyncSwitchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncSwitchTests.swift; sourceTree = "<group>"; };
 		60D4412BC90CD90AD3211F31 /* TimersHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimersHomeView.swift; sourceTree = "<group>"; };
 		621459FAA2F27A1B68BF2014 /* HoraWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoraWatchWidgets.swift; sourceTree = "<group>"; };
@@ -373,6 +378,7 @@
 		F349DCF4D013610C284AD9C4 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		F7B873DE8D04BF1D9BC732A2 /* v1-default.store */ = {isa = PBXFileReference; path = "v1-default.store"; sourceTree = "<group>"; };
 		F83C1DFC27FD26EF55EB20D7 /* CategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoriesView.swift; sourceTree = "<group>"; };
+		F88B82D3C47877905C4F4E57 /* WatchAlarm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAlarm.swift; sourceTree = "<group>"; };
 		FE9B9E9430DD720362647478 /* WatchContextFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContextFile.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -465,6 +471,7 @@
 		437CAFD2F3118A144BC338A8 /* WatchShared */ = {
 			isa = PBXGroup;
 			children = (
+				591D9E03EED4379BD0E7D872 /* WatchAlarmPlan.swift */,
 				BC9A66FADC92BB3E7FD54D51 /* WatchFace.swift */,
 				E691A9BDF25CC5A090F8F763 /* WatchWire.swift */,
 			);
@@ -653,6 +660,7 @@
 				341176E9AE2E504A1C26AD4B /* Assets.xcassets */,
 				24A5BF8EEA43B65E912793CB /* HoraWatchApp.swift */,
 				7F667D5A848838A795DD4730 /* PrivacyInfo.xcprivacy */,
+				F88B82D3C47877905C4F4E57 /* WatchAlarm.swift */,
 				148608CA8CC88356F41D4751 /* WatchClientTransport.swift */,
 				2AF250C5253C7F792F0506BC /* WatchDebugLaunch.swift */,
 				B190BD7AC4875C4D4D71BE0C /* WatchIntents.swift */,
@@ -1055,6 +1063,7 @@
 				1CA71668993411E34EB08CA6 /* TimerSync.swift in Sources */,
 				0CDE4F4E6479F131DF45D084 /* TimerSyncService.swift in Sources */,
 				237322E356B08696B28BE25A /* TimersHomeView.swift in Sources */,
+				E215453CC927B4553E57EF38 /* WatchAlarmPlan.swift in Sources */,
 				E3C7093EA41C624E27FC680C /* WatchFace.swift in Sources */,
 				3ACDAE22B8333BD6E0540A57 /* WatchLink.swift in Sources */,
 				7E49334E70B2401FD49E0405 /* WatchWire.swift in Sources */,
@@ -1088,6 +1097,7 @@
 				3A70F9893E96E3DD89E3BDAA /* HoraWatchWidgets.swift in Sources */,
 				C2489591EF5EBD0272D615E6 /* SessionState.swift in Sources */,
 				2AE46D8906AE6A89BCF0794F /* SharedContainer.swift in Sources */,
+				805E7ED46E16D17C4D004F4B /* WatchAlarmPlan.swift in Sources */,
 				5759F0073B8EAC26FFEA4C77 /* WatchContextFile.swift in Sources */,
 				44E9FBB6118E97D9E0342C4C /* WatchCustomTimer.swift in Sources */,
 				8372CFAC396645755B61B4EE /* WatchDial.swift in Sources */,
@@ -1134,6 +1144,8 @@
 				317A1ED8EB4320805A50EDD2 /* HoraWatchApp.swift in Sources */,
 				D7BBAF42CDFDEBCC6BA873EE /* SessionState.swift in Sources */,
 				EB5523938F41F80E39F654CE /* SharedContainer.swift in Sources */,
+				2F091969110CE8BACCA3F560 /* WatchAlarm.swift in Sources */,
+				4D2FD142F4905DCCC7D704F1 /* WatchAlarmPlan.swift in Sources */,
 				16F9D70C7AFC515F3621F8F6 /* WatchClientTransport.swift in Sources */,
 				15B0791F25A7BB9EF2DCE015 /* WatchContextFile.swift in Sources */,
 				9DA3C2ACF822BA363BBAE1CD /* WatchCustomTimer.swift in Sources */,
@@ -1257,7 +1269,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				HORA_CLOUDKIT_CONTAINER = iCloud.eu.aquark.hora;
 				HORA_PRIVACY_CONTACT = "jchr2001@gmail.com";
@@ -1293,7 +1305,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
@@ -1446,8 +1458,9 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatch.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HoraWatch-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.aquark.hora;
@@ -1468,7 +1481,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatchWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWatchWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
@@ -1489,7 +1502,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatchWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWatchWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
@@ -1510,7 +1523,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWidgets.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/HoraWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
@@ -1532,8 +1545,9 @@
 				CODE_SIGN_ENTITLEMENTS = Config/HoraWatch.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=watchsimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=watchsimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HoraWatch-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Hora;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = eu.aquark.hora;
@@ -1557,7 +1571,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				GENERATE_INFOPLIST_FILE = YES;
 				HORA_CLOUDKIT_CONTAINER = iCloud.eu.aquark.hora;
 				HORA_PRIVACY_CONTACT = "jchr2001@gmail.com";

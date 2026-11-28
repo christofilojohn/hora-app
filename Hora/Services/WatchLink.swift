@@ -154,7 +154,7 @@ final class WatchLink: SessionObserver {
     func makeContext() -> WatchContext {
         let state = model?.controller.state.flatMap { $0.isFinished ? nil : $0 }
         let at = now
-        return WatchContext(revision: at, session: state.map { WatchSession.make(from: $0, now: at) },
+        return WatchContext(revision: at, session: state.map { WatchSession.make(from: $0, now: at, rings: AlarmPlanner.isOn(for: $0, enabled: model?.alarms.enabled ?? false)) },
                             starts: model?.watchStarts() ?? [], handled: handled)
     }
 

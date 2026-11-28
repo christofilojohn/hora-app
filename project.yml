@@ -54,7 +54,7 @@ targets:
         "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
         PRODUCT_NAME: Hora
         MARKETING_VERSION: "1.2.1"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: YES
@@ -113,7 +113,7 @@ targets:
         "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
         PRODUCT_NAME: HoraWidgets
         MARKETING_VERSION: "1.2.1"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/HoraWidgets-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Hora
@@ -156,12 +156,14 @@ targets:
         PRODUCT_NAME: HoraWatch
         TARGETED_DEVICE_FAMILY: "4"
         MARKETING_VERSION: "1.2.1"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Hora
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: eu.aquark.hora
         # A companion: needs Hora on the iPhone (no standalone mode in this version).
         INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+        # The alarm at zero: a scheduled WKExtendedRuntimeSession (HoraWatch/WatchAlarm.swift).
+        INFOPLIST_FILE: Config/HoraWatch-Info.plist
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -191,7 +193,7 @@ targets:
         PRODUCT_NAME: HoraWatchWidgets
         TARGETED_DEVICE_FAMILY: "4"
         MARKETING_VERSION: "1.2.1"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/HoraWatchWidgets-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Hora

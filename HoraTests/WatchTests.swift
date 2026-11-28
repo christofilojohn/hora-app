@@ -420,3 +420,71 @@ struct WatchLinkTests {
         #expect(transport.complications.count == 2)
     }
 }
+
+@Suite("Watch alarm plan")
+struct WatchAlarmPlanTests {
+    private let t0 = Date(timeIntervalSinceReferenceDate: 800_000_000)
+
+    private func session(rings: Bool, minutes: Double? = 25, at start: Date? = nil) -> (SessionState, WatchSession) {
+        let s = SessionState.start(label: "Read", plannedDuration: minutes.map { $0 * 60 }, hueIndex: 1, symbol: "book", at: start ?? t0)
+        return (s, WatchSession.make(from: s, now: start ?? t0, rings: rings))
+    }
+
+    @Test func ringsOnlyWhenTheTimerDoes() {
+        #expect(WatchAlarmPlan.target(for: session(rings: false).1) == nil)
+        #expect(WatchAlarmPlan.target(for: nil) == nil)
+        #expect(WatchAlarmPlan.target(for: session(rings: true, minutes: nil).1) == nil)
+        let target = WatchAlarmPlan.target(for: session(rings: true).1)
+        #expect(target?.fireDate == t0.addingTimeInterval(TimeInterval(1500)))
+    }
+
+    @Test func ringsFlagSurvivesTheWireAndOldContextsDecode() throws {
+        let w = session(rings: true).1
+        let data = try #require(WatchWire.encode(w))
+        #expect(WatchWire.decode(WatchSession.self, from: data)?.rings == true)
+        // A session from an iPhone build without the field: no alarm.
+        var json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(w)) as? [String: Any])
+        json["rings"] = nil
+        let old = try JSONDecoder().decode(WatchSession.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.rings == nil)
+        #expect(WatchAlarmPlan.target(for: old) == nil)
+    }
+
+    @Test func pausedSessionHasNoAlarmAndOvertimeKeepsTheSameInstant() {
+        let (running, first) = session(rings: true)
+        let before = WatchAlarmPlan.target(for: first)
+        var s = running
+        s.pause(at: t0.addingTimeInterval(60))
+        #expect(WatchAlarmPlan.target(for: WatchSession.make(from: s, now: t0.addingTimeInterval(61), rings: true)) == nil)
+        let w = WatchSession.make(from: running, now: t0.addingTimeInterval(TimeInterval(1600)), rings: true)
+        #expect(w.state.clock == .overtime)
+        #expect(before?.matches(WatchAlarmPlan.target(for: w)) == true)
+    }
+
+    @Test func schedulesOnlyOnScreenAndOnlyForTheFuture() {
+        let wanted = WatchAlarmTarget(sessionID: UUID(), fireDate: t0.addingTimeInterval(600))
+        #expect(WatchAlarmPlan.step(scheduled: nil, ringing: false, wanted: wanted, isActive: true, now: t0) == .schedule(wanted))
+        #expect(WatchAlarmPlan.step(scheduled: nil, ringing: false, wanted: wanted, isActive: false, now: t0) == .keep)
+        #expect(WatchAlarmPlan.step(scheduled: nil, ringing: false, wanted: wanted, isActive: true, now: t0.addingTimeInterval(600)) == .keep)
+        #expect(WatchAlarmPlan.step(scheduled: wanted, ringing: false, wanted: wanted, isActive: true, now: t0) == .keep)
+    }
+
+    @Test func staleAlarmIsCancelledOrMoved() {
+        let id = UUID()
+        let old = WatchAlarmTarget(sessionID: id, fireDate: t0.addingTimeInterval(600))
+        let moved = WatchAlarmTarget(sessionID: id, fireDate: t0.addingTimeInterval(900))
+        // Paused or finished: gone, wherever Hora is.
+        #expect(WatchAlarmPlan.step(scheduled: old, ringing: false, wanted: nil, isActive: false, now: t0) == .cancel)
+        // Resumed later: moved on screen, only cancelled off it (it would ring early).
+        #expect(WatchAlarmPlan.step(scheduled: old, ringing: false, wanted: moved, isActive: true, now: t0) == .schedule(moved))
+        #expect(WatchAlarmPlan.step(scheduled: old, ringing: false, wanted: moved, isActive: false, now: t0) == .cancel)
+    }
+
+    @Test func ringingStopsWhenHoraOpensOrTheSessionEnds() {
+        let target = WatchAlarmTarget(sessionID: UUID(), fireDate: t0)
+        let later = t0.addingTimeInterval(30)
+        #expect(WatchAlarmPlan.step(scheduled: target, ringing: true, wanted: target, isActive: false, now: later) == .keep)
+        #expect(WatchAlarmPlan.step(scheduled: target, ringing: true, wanted: target, isActive: true, now: later) == .cancel)
+        #expect(WatchAlarmPlan.step(scheduled: target, ringing: true, wanted: nil, isActive: false, now: later) == .cancel)
+    }
+}

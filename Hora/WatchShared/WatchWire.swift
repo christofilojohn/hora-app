@@ -49,9 +49,13 @@ nonisolated struct WatchSession: Codable, Equatable, Sendable {
     var symbol: String
     /// The same self-advancing clock the Live Activity uses (anchor date + frozen value).
     var state: FocusActivityState
+    /// The timer rings as an alarm at zero (its own choice, else the iPhone's setting), so
+    /// the watch rings too. Optional so contexts from older iPhone builds decode; nil = no.
+    var rings: Bool?
 
-    static func make(from s: SessionState, now: Date) -> WatchSession {
-        WatchSession(id: s.id, hueIndex: s.hueIndex, symbol: s.publicSymbol, state: FocusActivityState.make(from: s, now: now))
+    static func make(from s: SessionState, now: Date, rings: Bool = false) -> WatchSession {
+        WatchSession(id: s.id, hueIndex: s.hueIndex, symbol: s.publicSymbol, state: FocusActivityState.make(from: s, now: now),
+                     rings: rings ? true : nil)
     }
 }
 

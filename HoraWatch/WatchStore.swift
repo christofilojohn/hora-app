@@ -20,6 +20,11 @@ final class WatchStore {
     @ObservationIgnored private var hapticFor: Date?
     /// The link has come up in this launch, and the phone's latest context was applied.
     @ObservationIgnored private var linkIsUp = false
+    @ObservationIgnored private let alarm = WatchAlarm()
+    /// Hora is on screen and active (the only time watchOS lets it set its alarm).
+    @ObservationIgnored var sceneActive = false {
+        didSet { if sceneActive != oldValue { syncAlarm() } }
+    }
 
     var session: WatchSession? { context?.session }
     var starts: [WatchStart] { context?.starts ?? [WatchStart.justFive] }
@@ -56,6 +61,11 @@ final class WatchStore {
         context = incoming
         WatchContextFile.save(incoming)
         if sessionChanged { WidgetCenter.shared.reloadAllTimelines() }
+        syncAlarm()
+    }
+
+    private func syncAlarm() {
+        alarm.sync(session, isActive: sceneActive)
     }
 
     private func refreshOutbox() {

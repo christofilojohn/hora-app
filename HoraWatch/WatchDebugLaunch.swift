@@ -7,6 +7,7 @@ import Foundation
 ///   -demoConfirm   running, with the replace confirm open for "Reading"
 ///   -demoPrivate   with a demo session: make it private ("Focus session")
 ///   -demoCustom    with -demoIdle: the Custom timer screen
+///   -demoAlarm     running, 20 seconds from zero, set to ring (the watch alarm)
 /// A demo state never connects to the iPhone, so it stays as staged.
 ///   -autoCommand pause|resume|split|finish|justFive|start:<title>|startCancel:<title>   the real link: once a session (or,
 ///                  for justFive, any context) has arrived, send that command once
@@ -24,14 +25,17 @@ enum WatchDebugLaunch {
         let now = Date.now
         var session: WatchSession?
         if !args.contains("-demoIdle") {
-            let back: TimeInterval = args.contains("-demoOvertime") ? 31 * 60 + 5 : (args.contains("-demoNearZero") ? 25 * 60 - 10 : 12 * 60 + 56)
+            var back: TimeInterval = 12 * 60 + 56
+            if args.contains("-demoOvertime") { back = 31 * 60 + 5 }
+            if args.contains("-demoNearZero") { back = 25 * 60 - 10 }
+            if args.contains("-demoAlarm") { back = 25 * 60 - 20 }
             var s = SessionState.start(label: "Write thesis chapter", plannedDuration: 25 * 60, hueIndex: 3,
                                        symbol: "pencil.and.scribble", at: now.addingTimeInterval(-back))
             s.renameSubtask(s.subtasks[0].id, to: "Outline")
             s.split(at: now.addingTimeInterval(-back + 7 * 60), nextName: "Draft intro")
             if args.contains("-demoPrivate") { s.isPrivate = true }
             if args.contains("-demoPaused") { s.pause(at: now.addingTimeInterval(-40)) }
-            session = WatchSession.make(from: s, now: now)
+            session = WatchSession.make(from: s, now: now, rings: args.contains("-demoAlarm"))
         }
         let context = WatchContext(revision: now, session: session, starts: sampleStarts)
         store.apply(context)

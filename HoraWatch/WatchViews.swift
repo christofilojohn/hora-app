@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WatchRootView: View {
     @Environment(WatchStore.self) private var store
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var store = store
@@ -25,6 +26,9 @@ struct WatchRootView: View {
                 Button(WatchReplaceCopy.button(running: running)) { store.confirmReplace() }
             }
             Button("Cancel", role: .cancel) { store.pendingReplace = nil }
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            store.sceneActive = phase == .active
         }
     }
 
