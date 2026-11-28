@@ -5,6 +5,7 @@ typealias TimerPreset = HoraSchemaV4.TimerPreset
 typealias FocusSessionRecord = HoraSchemaV4.FocusSessionRecord
 typealias Place = HoraSchemaV4.Place
 typealias Category = HoraSchemaV4.Category
+typealias DeviceRow = HoraSchemaV5.DeviceRow
 
 nonisolated extension FocusSessionRecord {
     /// Stores `state` as the timeline payload and refreshes every derived field from it.
@@ -166,5 +167,5 @@ nonisolated extension Category {
 }
 
 enum HoraSchema {
-    static var current: Schema { Schema(versionedSchema: HoraSchemaV4.self) }
+    static var current: Schema { Schema(versionedSchema: HoraSchemaV5.self) }
 }

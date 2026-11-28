@@ -12,6 +12,10 @@
 	<string>$(HORA_PRIVACY_URL)</string>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>With “Alarm when time’s up” on, Hora sets one alarm for when your countdown ends. It is set on this device and nothing is sent anywhere.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>eu.aquark.hora.timer</string>
+	</array>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

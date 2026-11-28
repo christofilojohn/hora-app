@@ -269,7 +269,7 @@ private struct ExtrasPage: View {
                 }
                 ExtraRow(symbol: "icloud", color: .blue, title: "iCloud sync",
                          action: model.iCloudSyncEnabled ? nil : "Turn on",
-                         state: model.iCloudSyncEnabled ? "Next launch" : nil) {
+                         state: model.iCloudSyncEnabled ? "On" : nil) {
                     model.explainers.replay(.iCloud)
                 }
             }

@@ -582,10 +582,43 @@ enum HoraSchemaV4: VersionedSchema {
     }
 }
 
+// MARK: - V5 (1.2): one new table, the rest unchanged
+
+/// 1.2 adds `DeviceRow`: what each device publishes about the running timer and the few
+/// settings that sync. The other four models are V4's own classes, unchanged.
+enum HoraSchemaV5: VersionedSchema {
+    static var versionIdentifier: Schema.Version { Schema.Version(5, 0, 0) }
+    static var models: [any PersistentModel.Type] {
+        [HoraSchemaV4.TimerPreset.self, HoraSchemaV4.FocusSessionRecord.self, HoraSchemaV4.Place.self, HoraSchemaV4.Category.self, DeviceRow.self]
+    }
+
+    /// One row per device and kind, written only by that device, so two devices never
+    /// change the same record and CloudKit has nothing to resolve. The payload is JSON
+    /// (`DeviceTimerState` or `SyncedSettings`); merging happens in `TimerMerge`.
+    @Model
+    nonisolated final class DeviceRow {
+        #Index<DeviceRow>([\.kind, \.deviceID])
+
+        var kind: String = ""
+        var deviceID: String = ""
+        var instanceID: UUID = UUID()
+        var updatedAt: Date = Date()
+        var payload: Data = Data()
+
+        init(kind: String, deviceID: String, payload: Data, updatedAt: Date) {
+            self.kind = kind
+            self.deviceID = deviceID
+            self.instanceID = UUID()
+            self.payload = payload
+            self.updatedAt = updatedAt
+        }
+    }
+}
+
 // MARK: - Migration
 
 enum HoraMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [HoraSchemaV1.self, HoraSchemaV2.self, HoraSchemaV3.self, HoraSchemaV4.self] }
+    static var schemas: [any VersionedSchema.Type] { [HoraSchemaV1.self, HoraSchemaV2.self, HoraSchemaV3.self, HoraSchemaV4.self, HoraSchemaV5.self] }
 
     /// V1 → V2: new columns get their defaults through the lightweight part (the unique
     /// constraints are dropped there too); afterwards every record gets its derived fields
@@ -606,6 +639,8 @@ enum HoraMigrationPlan: SchemaMigrationPlan {
             .custom(fromVersion: HoraSchemaV3.self, toVersion: HoraSchemaV4.self, willMigrate: nil) { context in
                 _ = try StoreMaintenance.dedupe(context)
             },
+            // V4 → V5 (1.2): one new, empty table.
+            .lightweight(fromVersion: HoraSchemaV4.self, toVersion: HoraSchemaV5.self),
         ]
     }
 }

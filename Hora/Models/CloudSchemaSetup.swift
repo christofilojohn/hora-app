@@ -36,7 +36,7 @@ nonisolated enum CloudSchemaSetup {
         guard Entitlements.allowsCloudKit(containerID: containerID) else { throw Failure.notEntitled }
         guard FileManager.default.ubiquityIdentityToken != nil else { throw Failure.noAccount }
         // The current schema (keep in step with `HoraSchema.current`).
-        guard let model = NSManagedObjectModel.makeManagedObjectModel(for: HoraSchemaV4.models) else { throw Failure.noModel }
+        guard let model = NSManagedObjectModel.makeManagedObjectModel(for: HoraSchemaV5.models) else { throw Failure.noModel }
 
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("cloud-schema-setup", isDirectory: true)
         try? FileManager.default.removeItem(at: folder)

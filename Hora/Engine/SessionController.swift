@@ -197,6 +197,16 @@ final class SessionController {
 
     var hasActiveSession: Bool { state.map { !$0.isFinished } ?? false }
 
+    /// Puts `new` where `old` was (same place in the order), and tells it the state.
+    func replaceObserver(_ old: any SessionObserver, with new: any SessionObserver) {
+        if let i = observers.firstIndex(where: { $0 === old }) {
+            observers[i] = new
+        } else {
+            observers.append(new)
+        }
+        new.sessionDidChange(state, now: now)
+    }
+
     func addObserver(_ observer: any SessionObserver) {
         observers.append(observer)
         observer.sessionDidChange(state, now: now)
@@ -275,6 +285,12 @@ final class SessionController {
         resetAnnouncements()
     }
 
+    /// Starts the running timer again from now (see `SessionState.restart`).
+    func restart() {
+        mutate { $0.restart(at: $1) }
+        resetAnnouncements()
+    }
+
     /// Finishes the session. The finished state stays persisted until `clearFinished()`
     /// is called after it was archived, so a crash in between loses nothing.
     @discardableResult
@@ -286,6 +302,16 @@ final class SessionController {
     func clearFinished() {
         guard state?.isFinished == true else { return }
         state = nil
+        commit()
+    }
+
+    /// Installs the session another device reported (timer sync): saved and broadcast like
+    /// any change, without counting as an edit made here.
+    func adopt(_ remote: SessionState?) {
+        guard remote != state else { return }
+        state = remote
+        now = timeSource.now()
+        resetAnnouncements()
         commit()
     }
 

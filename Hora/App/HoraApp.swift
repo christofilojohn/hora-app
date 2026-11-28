@@ -50,17 +50,32 @@ struct HoraApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
-                .environment(model.controller)
-                .environment(model.speech)
-                .environment(model.learning)
-                .environment(model.location)
-                .environment(model.liveActivities)
-                .environment(model.sync)
+            StoreScopedRoot(model: model)
         }
-        .modelContainer(model.container)
         .commands { HoraCommands(model: model, typing: typing) }
+    }
+}
+
+/// The app's views on the current store. When the store is reopened while running (iCloud
+/// sync turned on), `storeGeneration` changes and everything below is rebuilt on the new
+/// container, so no view keeps rows or queries of the old one.
+private struct StoreScopedRoot: View {
+    let model: AppModel
+    /// Outside the rebuilt part, so a card that is closing isn't cut off by a reopen.
+    @State private var explainerOverlay = ExplainerOverlay()
+
+    var body: some View {
+        RootView(showsSplash: model.storeGeneration == 0)
+            .id(model.storeGeneration)
+            .environment(model)
+            .environment(model.controller)
+            .environment(model.speech)
+            .environment(model.learning)
+            .environment(model.location)
+            .environment(model.liveActivities)
+            .environment(model.sync)
+            .modelContainer(model.container)
+            .onAppear { explainerOverlay.install(model: model) }
     }
 }
 
@@ -101,6 +116,7 @@ struct HoraApp: App {
 ///   -calendarDefault <title>  choose the auto-save calendar by title (needs calendar access)
 ///   -calendarProbe…       log what EventKit exposes (see CalendarProbe)
 ///   -editQuickStart       open the Quick start editor
+///   -demoEndNotice        show the "Timer ended" alert another device would cause
 ///   -insightsCategory <name>  filter Insights to one category
 ///   -windowSize <w>x<h>   lay the app out as if its window were this size (e.g. 1376x1032
 ///                         for a 13" iPad in landscape, 500x1300 for a narrow Split View),
@@ -212,6 +228,10 @@ enum DebugLaunch {
             model.selectedTab = tab
         }
         if args.contains("-hideFocus") { model.showFocus = false }
+        if args.contains("-demoEndNotice") {
+            model.endNotice = TimerEndNotice(id: UUID(), label: "Reading", publicLabel: "Reading", reason: .replaced, deviceKind: "iPad",
+                                             successorLabel: "Email", successorPublicLabel: "Email", endedAt: .now)
+        }
         if let i = args.firstIndex(of: "-newTimer"), i + 1 < args.count {
             model.pendingNewTimerLabel = args[i + 1]
         }

@@ -6,8 +6,9 @@ import Foundation
 ///   -demoWaiting   running, with a queued command ("Waiting for iPhone")
 ///   -demoConfirm   running, with the replace confirm open for "Reading"
 ///   -demoPrivate   with a demo session: make it private ("Focus session")
+///   -demoCustom    with -demoIdle: the Custom timer screen
 /// A demo state never connects to the iPhone, so it stays as staged.
-///   -autoCommand pause|resume|split|finish|justFive   the real link: once a session (or,
+///   -autoCommand pause|resume|split|finish|justFive|start:<title>|startCancel:<title>   the real link: once a session (or,
 ///                  for justFive, any context) has arrived, send that command once
 @MainActor
 enum WatchDebugLaunch {
@@ -56,6 +57,18 @@ enum WatchDebugLaunch {
         ]
     }
 
+    /// -runShortcut toggle|start|finish|pause [minutes]: runs what the Shortcuts actions (and
+    /// the Action button) run, over the real link.
+    static func scheduleShortcut(_ store: WatchStore) {
+        guard let i = args.firstIndex(of: "-runShortcut"), i + 1 < args.count,
+              let action = WatchShortcutAction(rawValue: args[i + 1]) else { return }
+        let minutes = (i + 2 < args.count ? Int(args[i + 2]) : nil) ?? 25
+        Task {
+            let said = await WatchShortcuts.run(action, minutes: minutes, store: store)
+            print("HoraWatch shortcut \(action.rawValue): \(said)")
+        }
+    }
+
     /// -autoCommand <action>: drives the real link without touching the screen.
     static func scheduleAutoCommand(_ store: WatchStore) {
         guard let i = args.firstIndex(of: "-autoCommand"), i + 1 < args.count else { return }
@@ -68,6 +81,21 @@ enum WatchDebugLaunch {
                     store.tap(.justFive)
                     if store.pendingReplace != nil { store.confirmReplace() }
                     print("HoraWatch autoCommand sent: justFive")
+                    return
+                }
+                // start:<title> taps that row of the start list (confirming the replace while a
+                // timer runs); startCancel:<title> taps it and cancels the confirm.
+                if action.hasPrefix("start:") || action.hasPrefix("startCancel:") {
+                    let title = String(action.split(separator: ":", maxSplits: 1).last ?? "")
+                    guard let start = store.context?.starts.first(where: { $0.title == title }) else { continue }
+                    store.tap(start)
+                    if action.hasPrefix("startCancel:") {
+                        print("HoraWatch autoCommand confirm shown: \(store.pendingReplace != nil)")
+                        store.pendingReplace = nil
+                    } else if store.pendingReplace != nil {
+                        store.confirmReplace()
+                    }
+                    print("HoraWatch autoCommand sent: \(action)")
                     return
                 }
                 guard let s = store.session else { continue }

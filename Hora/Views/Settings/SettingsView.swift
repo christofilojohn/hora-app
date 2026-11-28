@@ -51,11 +51,14 @@ struct SettingsView: View {
                         if on { Task { _ = await model.calendar.requestWriteAccess(); permissionsTick += 1 } }
                     }
                     CalendarChoiceRow(title: "Calendar", defaultLabel: "Default", selection: $model.calendarPrefs.defaultCalendar)
-                    Picker(selection: $model.chimeMinutes) {
-                        Text("Off").tag(0)
-                        ForEach([5, 10, 15, 20, 30], id: \.self) { Text("Every \($0) min").tag($0) }
-                    } label: {
-                        Label("Gentle haptic", systemImage: "waveform.path")
+                    // iPads have no Taptic Engine: the setting would do nothing there.
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Picker(selection: $model.chimeMinutes) {
+                            Text("Off").tag(0)
+                            ForEach([5, 10, 15, 20, 30], id: \.self) { Text("Every \($0) min").tag($0) }
+                        } label: {
+                            Label("Gentle haptic", systemImage: "waveform.path")
+                        }
                     }
                     alarmRows
                     Toggle(isOn: $model.pauseFromLockScreen) {

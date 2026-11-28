@@ -58,7 +58,8 @@ nonisolated struct WatchSession: Codable, Equatable, Sendable {
 /// Something the watch can start: a timer card, a quick start, or Just 5.
 nonisolated struct WatchStart: Codable, Equatable, Hashable, Sendable, Identifiable {
     nonisolated enum Kind: String, Codable, Sendable {
-        case card, quick, justFive, unknown
+        /// A length chosen on the watch (the command carries the minutes).
+        case card, quick, justFive, custom, unknown
 
         init(from decoder: any Decoder) throws {
             self = Kind(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .unknown
@@ -82,6 +83,14 @@ nonisolated struct WatchStart: Codable, Equatable, Hashable, Sendable, Identifia
     static let justFiveRef = UUID(uuidString: "6B1A2C10-3005-4D2E-9A51-4B41524F5301")!
     static var justFive: WatchStart {
         WatchStart(kind: .justFive, ref: justFiveRef, title: "Just 5 minutes", minutes: 5, hueIndex: 7, symbol: "leaf")
+    }
+
+    static let customRef = UUID(uuidString: "6B1A2C10-3006-4D2E-9A51-4B41524F5301")!
+    static let customRange = 1...600
+    /// A timer of a length picked on the watch.
+    static func custom(minutes: Int) -> WatchStart {
+        WatchStart(kind: .custom, ref: customRef, title: "", minutes: min(max(minutes, customRange.lowerBound), customRange.upperBound),
+                   hueIndex: 3, symbol: "timer")
     }
 
     /// "25 min", "Count up".
@@ -154,6 +163,8 @@ nonisolated struct WatchCommand: Codable, Equatable, Sendable {
     var sessionID: UUID?
     var startKind: WatchStart.Kind?
     var startRef: UUID?
+    /// The length of a `.custom` start. Optional: older builds don't send it.
+    var startMinutes: Int?
     var issuedAt: Date
 
     init(action: Action, sessionID: UUID? = nil, start: WatchStart? = nil, issuedAt: Date) {
@@ -161,6 +172,7 @@ nonisolated struct WatchCommand: Codable, Equatable, Sendable {
         self.sessionID = sessionID
         self.startKind = start?.kind
         self.startRef = start?.ref
+        self.startMinutes = start?.kind == .custom ? start?.minutes : nil
         self.issuedAt = issuedAt
     }
 
@@ -172,6 +184,7 @@ nonisolated struct WatchCommand: Codable, Equatable, Sendable {
         sessionID = try? c.decodeIfPresent(UUID.self, forKey: .sessionID)
         startKind = try? c.decodeIfPresent(WatchStart.Kind.self, forKey: .startKind)
         startRef = try? c.decodeIfPresent(UUID.self, forKey: .startRef)
+        startMinutes = try? c.decodeIfPresent(Int.self, forKey: .startMinutes)
         issuedAt = try c.decodeIfPresent(Date.self, forKey: .issuedAt) ?? .distantPast
     }
 }

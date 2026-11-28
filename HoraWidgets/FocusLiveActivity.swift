@@ -140,9 +140,13 @@ struct ActivityProgress: View {
             if look.isOvertime || s.clock == .countUp {
                 ProgressView(value: 1)
             } else if look.isPaused {
-                ProgressView(value: s.frozenFraction)
+                ProgressView(value: s.frozenCompletion)
             } else if let start = s.progressStart, start < s.anchor {
-                ProgressView(timerInterval: start...s.anchor, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
+                // Fills up as the plan gets done (10 of 30 minutes left = two thirds full),
+                // and is full when overtime begins. A new view per interval: after a resume
+                // or an extension the bar must not carry on from the old one.
+                ProgressView(timerInterval: start...s.anchor, countsDown: false) { EmptyView() } currentValueLabel: { EmptyView() }
+                    .id(s.anchor)
             } else {
                 ProgressView(value: 1)
             }
@@ -153,7 +157,7 @@ struct ActivityProgress: View {
     }
 }
 
-/// The shrinking ring in the minimal presentation.
+/// The ring in the minimal presentation; it fills up like the bar.
 struct ActivityRing: View {
     let look: ActivityLook
 
@@ -165,10 +169,11 @@ struct ActivityRing: View {
             } else if look.isOvertime {
                 Image(systemName: "hourglass").foregroundStyle(Palette.overtime)
             } else if let start = s.progressStart, start < s.anchor {
-                ProgressView(timerInterval: start...s.anchor, countsDown: true) { EmptyView() } currentValueLabel: {
+                ProgressView(timerInterval: start...s.anchor, countsDown: false) { EmptyView() } currentValueLabel: {
                     Image(systemName: look.attributes.symbol).font(.system(size: 8, weight: .bold))
                 }
                 .progressViewStyle(.circular)
+                .id(s.anchor)
                 .tint(look.accent)
             } else {
                 Image(systemName: look.attributes.symbol).foregroundStyle(look.accent)

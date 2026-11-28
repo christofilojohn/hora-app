@@ -3,9 +3,9 @@ import SwiftData
 
 /// Where the SwiftData store lives and how it is opened.
 ///
-/// One container per process lifetime. Sync is decided once, at launch, from the user's
-/// setting: switching it opens the same on-disk store with or without CloudKit mirroring
-/// the next time Hora starts. Opening the store never crashes: CloudKit falls back to a
+/// Sync is decided at launch from the user's setting: the same on-disk store is opened with
+/// or without CloudKit mirroring. Turning sync on while running opens it a second time
+/// with CloudKit (`AppModel.turnOnSyncNow`); turning it off waits for the next launch. Opening the store never crashes: CloudKit falls back to a
 /// local store, a local failure falls back to an in-memory one, and the reason is kept so
 /// Settings can say what happened.
 enum HoraStore {

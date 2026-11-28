@@ -9,6 +9,7 @@ struct FocusView: View {
     @State private var textEdit: TextEditRoute?
     @State private var showParkingLot = false
     @State private var confirmFinish = false
+    @State private var confirmRestart = false
     @State private var showAlarmDenied = false
     @Environment(\.openURL) private var openURL
     @State private var container = ContainerMetrics()
@@ -142,6 +143,11 @@ struct FocusView: View {
             .ignoresSafeArea()
             .animation(.easeInOut(duration: 0.8), value: overtime)
         }
+        // Handoff: with timer sync on, this timer can be picked up on a nearby device.
+        .userActivity(TimerHandoff.activityType, isActive: model.timerSync.isOn) { activity in
+            activity.title = "Hora timer"
+            activity.isEligibleForHandoff = true
+        }
         .confirmationDialog("Finish this session?", isPresented: $confirmFinish, titleVisibility: .visible) {
             Button("Finish") { model.finishActiveSession() }
             Button("Keep going", role: .cancel) {}
@@ -215,9 +221,43 @@ struct FocusView: View {
             .keyboardShortcut(.cancelAction)
             .accessibilityLabel("Minimise timer")
 
+            Button {
+                confirmRestart = true
+            } label: {
+                Image(systemName: "arrow.counterclockwise")
+                    .font(.headline)
+                    .frame(width: 44, height: 44)
+            }
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .accessibilityLabel("Restart timer")
+            .accessibilityIdentifier("focus.restart")
+            .confirmationDialog("Restart this timer?", isPresented: $confirmRestart, titleVisibility: .visible) {
+                Button("Restart", role: .destructive) {
+                    controller.restart()
+                    Haptics.tap()
+                }
+                Button("Keep going", role: .cancel) {}
+            } message: {
+                Text(restartMessage(state))
+            }
+
             Spacer()
 
-            if let place = model.placeName(state.placeID) {
+            if let elsewhere = model.timerSync.heldElsewhere {
+                // Another device shows the Live Activity and rings the alarm.
+                Button {
+                    model.continueTimerHere()
+                    Haptics.tap()
+                } label: {
+                    Label("Continue here", systemImage: "arrow.down.to.line")
+                        .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                }
+                .buttonStyle(.glass)
+                .accessibilityHint("Moves the Live Activity and alarm from \(elsewhere) to this device")
+                .accessibilityIdentifier("focus.continueHere")
+            } else if let place = model.placeName(state.placeID) {
                 Label(place, systemImage: "mappin.and.ellipse")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
@@ -362,6 +402,12 @@ struct FocusView: View {
         }
         let paused = state.paused(at: now)
         return paused >= 60 ? "\(Format.human(paused)) paused" : "Since \(Format.time(state.startedAt))"
+    }
+
+    private func restartMessage(_ state: SessionState) -> String {
+        let soFar = "The time so far (\(Format.human(state.focused(at: .now)))) won't be logged."
+        guard let length = state.initialDuration ?? state.plannedDuration else { return "It starts again from zero. \(soFar)" }
+        return "It starts again at \(Format.human(length)). \(soFar)"
     }
 
     private func controls(_ state: SessionState, color: Color, layout: FocusLayout) -> some View {

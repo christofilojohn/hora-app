@@ -28,7 +28,7 @@ Per data type, why it is not collected:
 | User Content (audio, other user content) | Not collected | Dictation is on-device only (`requiresOnDeviceRecognition`), audio is not stored; labels and notes stay on the device or in the user's private iCloud. |
 | Browsing / Search History | Not collected | No browsing or search. |
 | Identifiers (user ID, device ID) | Not collected | No accounts, no IDFA/IDFV use, no server to receive one. |
-| Purchases (purchase history) | Not collected | No in-app purchases and no StoreKit code. |
+| Purchases (purchase history) | Not collected | No in-app purchases; StoreKit is used only for the rating prompt. |
 | Usage Data (product interaction, advertising) | Not collected | No analytics; insights are computed on the device and never sent. |
 | Diagnostics (crash, performance) | Not collected | No crash or analytics SDK. Crash reports users choose to share with developers through Apple are Apple's (App Analytics), not collected by the app. |
 | Surroundings / Body | Not collected | Not used. |

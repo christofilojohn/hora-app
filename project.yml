@@ -32,7 +32,7 @@ targets:
       - target: HoraWidgets
       # The Apple Watch app (a single-target watchOS app), embedded in Hora.app/Watch.
       # Held back from 1.1: uncomment to ship it (and add the watch screenshots).
-      # - target: HoraWatch
+      - target: HoraWatch
     entitlements:
       path: Config/Hora.entitlements
       # XcodeGen rewrites the entitlements file from these on every generate, so they
@@ -53,8 +53,8 @@ targets:
         "CODE_SIGN_STYLE[sdk=iphonesimulator*]": Manual
         "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
         PRODUCT_NAME: Hora
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "3"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: YES
@@ -112,8 +112,8 @@ targets:
         "CODE_SIGN_STYLE[sdk=iphonesimulator*]": Manual
         "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
         PRODUCT_NAME: HoraWidgets
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/HoraWidgets-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Hora
@@ -155,8 +155,8 @@ targets:
         "CODE_SIGN_IDENTITY[sdk=watchsimulator*]": "-"
         PRODUCT_NAME: HoraWatch
         TARGETED_DEVICE_FAMILY: "4"
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Hora
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: eu.aquark.hora
@@ -190,8 +190,8 @@ targets:
         "CODE_SIGN_IDENTITY[sdk=watchsimulator*]": "-"
         PRODUCT_NAME: HoraWatchWidgets
         TARGETED_DEVICE_FAMILY: "4"
-        MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2"
+        CURRENT_PROJECT_VERSION: "3"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/HoraWatchWidgets-Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Hora

@@ -30,6 +30,7 @@ enum WatchApp {
         store.connect(WatchClientTransport())
         #if DEBUG
         WatchDebugLaunch.scheduleAutoCommand(store)
+        WatchDebugLaunch.scheduleShortcut(store)
         #endif
         return store
     }()

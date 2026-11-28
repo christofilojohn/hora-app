@@ -63,7 +63,7 @@ struct SchemaV3Tests {
     }
 
     @Test func currentSchemaIsV4AndCloudKitCompatible() {
-        #expect(HoraSchema.current.version == HoraSchemaV4.versionIdentifier)
+        #expect(HoraSchema.current.version == HoraSchemaV5.versionIdentifier)
         #expect(CloudReadinessTests.cloudKitProblems(HoraSchema.current) == [])
     }
 }

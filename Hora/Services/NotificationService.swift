@@ -44,6 +44,22 @@ final class NotificationService: SessionObserver {
         await refreshStatus()
     }
 
+    /// "Timer ended": told at once when another device ended the timer this one was
+    /// running and Hora isn't on screen. One per timer.
+    func postTimerEnded(id: UUID, body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = TimerEndNotice.title
+        content.body = body
+        content.sound = .default
+        center.add(UNNotificationRequest(identifier: Self.endedPrefix + id.uuidString, content: content, trigger: nil))
+    }
+
+    func removeTimerEnded(id: UUID) {
+        center.removeDeliveredNotifications(withIdentifiers: [Self.endedPrefix + id.uuidString])
+    }
+
+    static let endedPrefix = "hora.timer.ended."
+
     func sessionDidChange(_ state: SessionState?, now: Date) {
         center.removePendingNotificationRequests(withIdentifiers: [Self.endIdentifier])
         guard let state, let end = state.countdownEndDate(at: now), end.timeIntervalSince(now) >= 1 else { return }

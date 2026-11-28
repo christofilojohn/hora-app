@@ -35,6 +35,49 @@ struct SessionStateTests {
         #expect(s.paused(at: t0.addingTimeInterval(1500)) == 600)
     }
 
+    @Test func restartBeginsAgainFromNowAtTheOriginalLength() {
+        var s = SessionState.start(label: "Write", plannedDuration: 25 * 60, at: t0)
+        let id = s.id
+        s.addNote("call back", at: t0.addingTimeInterval(60))
+        s.pause(at: t0.addingTimeInterval(300))
+        s.resume(at: t0.addingTimeInterval(400))
+        s.split(at: t0.addingTimeInterval(500))
+        s.keepGoing(addingMinutes: 60, at: t0.addingTimeInterval(600))
+
+        let again = t0.addingTimeInterval(900)
+        s.restart(at: again)
+        #expect(s.id == id)
+        #expect(s.isRunning)
+        // The calendar event is written from `startedAt`, so it starts at the restart.
+        #expect(s.startedAt == again)
+        #expect(s.focused(at: again) == 0)
+        #expect(s.paused(at: again) == 0)
+        #expect(s.remaining(at: again) == TimeInterval(25 * 60))
+        #expect(s.pauses.isEmpty)
+        #expect(s.subtasks.count == 1)
+        #expect(s.notes.map(\.text) == ["call back"])
+
+        s.finish(at: again.addingTimeInterval(120))
+        #expect(s.focused(at: again.addingTimeInterval(120)) == 120)
+    }
+
+    @Test func restartOfAnOpenEndedTimerStaysOpenEnded() {
+        var s = SessionState.start(label: "", plannedDuration: nil, at: t0)
+        s.restart(at: t0.addingTimeInterval(700))
+        #expect(s.plannedDuration == nil)
+        #expect(s.focused(at: t0.addingTimeInterval(760)) == 60)
+    }
+
+    @Test func sessionsSavedBeforeRestartExistedStillDecode() throws {
+        let s = SessionState.start(label: "Old", plannedDuration: 600, at: t0)
+        var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder.hora.encode(s)) as? [String: Any])
+        json["initialDuration"] = nil
+        var old = try JSONDecoder.hora.decode(SessionState.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.initialDuration == nil)
+        old.restart(at: t0.addingTimeInterval(100))
+        #expect(old.remaining(at: t0.addingTimeInterval(100)) == 600)
+    }
+
     @Test func countdownEndDateMovesWithPauses() {
         var s = SessionState.start(label: "", plannedDuration: 10 * 60, at: t0)
         #expect(s.countdownEndDate(at: t0) == t0.addingTimeInterval(600))

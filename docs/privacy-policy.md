@@ -1,6 +1,6 @@
 # Hora Privacy Policy
 
-Last updated: 20 November 2026
+Last updated: 22 November 2026
 
 Hora is a focus timer. It has no accounts, no analytics, no ads, no tracking and no third-party code, and we run no server. What you do in Hora stays on your device, unless you choose to use an Apple service such as iCloud sync.
 
@@ -25,7 +25,7 @@ Insights, how long things usually take you, and routine suggestions are all work
 
 ## What goes to Apple, if you choose
 
-- **iCloud sync** (off by default): your cards, history, places and categories are stored in the private iCloud database of your Apple Account, so your other devices can see them. Only you can read it; we can't. Apple's privacy policy applies.
+- **iCloud sync** (off by default): your cards, history, places and categories, the timer that is running, and your Quick starts and daily target are stored in the private iCloud database of your Apple Account, so your other devices can see them. With sync on, a running timer can also be picked up on a nearby device of yours with Apple's Handoff. Only you can read it; we can't. Apple's privacy policy applies.
 - **Siri and Shortcuts**: if you use them with Hora, Apple handles the request; Hora receives only what the action needs, such as a timer name and length.
 
 ## Your calendar

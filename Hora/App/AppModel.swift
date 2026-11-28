@@ -20,7 +20,7 @@ struct StoreInfo: Equatable {
     var mode: HoraStore.Mode = .local
     var problem: HoraStore.SyncProblem?
     var storeError: String?
-    /// The sync setting the store was opened with (changes apply on the next launch).
+    /// The sync setting the store was opened with (turning it off applies on the next launch).
     var syncRequestedAtLaunch = false
 
     init(mode: HoraStore.Mode = .local, problem: HoraStore.SyncProblem? = nil, storeError: String? = nil, syncRequestedAtLaunch: Bool = false) {
@@ -48,15 +48,24 @@ final class AppModel {
     let liveActivities = LiveActivityService()
     let alarms: AlarmService
     let explainers: ExplainerCenter
-    let sync: SyncMonitor
+    private(set) var sync: SyncMonitor
     let suggestions: SuggestionService
-    let container: ModelContainer
-    let storeInfo: StoreInfo
+    private(set) var timerSync: TimerSyncService
+    private(set) var container: ModelContainer
+    private(set) var storeInfo: StoreInfo
+    /// Goes up when the store was reopened while running (iCloud sync turned on): the
+    /// views are rebuilt on the new store.
+    private(set) var storeGeneration = 0
+    /// Stores replaced while running. Never closed: rows still held somewhere stay valid,
+    /// and nothing writes to them again.
+    @ObservationIgnored private var retiredContainers: [ModelContainer] = []
 
     var selectedTab: AppTab = .timers
     var showFocus = false
     var summary: SummaryRoute?
     var banner: String?
+    /// The running timer was ended from another device: shown once, as an alert.
+    var endNotice: TimerEndNotice?
     var showIntro = false
     /// Opens Settings → Learn (debug launch argument).
     var openLearn = false
@@ -101,7 +110,8 @@ final class AppModel {
         didSet { defaults.set(hasSeenLocationExplainer, forKey: Keys.locationExplainer) }
     }
 
-    /// The user's choice. Takes effect the next time the store is opened (next launch).
+    /// The user's choice. Turning it on reopens the store at once (`turnOnSyncNow`); turning
+    /// it off takes effect the next time Hora starts.
     var iCloudSyncEnabled: Bool {
         didSet { defaults.set(iCloudSyncEnabled, forKey: Keys.iCloudSync) }
     }
@@ -110,10 +120,11 @@ final class AppModel {
         didSet { defaults.set(hasSeenIntro, forKey: Keys.seenIntro) }
     }
 
-    /// The Quick start row (one JSON value in defaults; device-local, not synced).
+    /// The Quick start row (one JSON value in defaults; follows you with iCloud sync on).
     var quickStarts: QuickStartList {
         didSet {
             if let data = try? JSONEncoder().encode(quickStarts) { defaults.set(data, forKey: Keys.quickStarts) }
+            if quickStarts != oldValue { timerSync.quickStartsChanged(quickStarts) }
             publishWidgetSnapshot()
             watchLink?.listsMayHaveChanged()
         }
@@ -192,11 +203,32 @@ final class AppModel {
     var dailyTargetMinutes: Int {
         didSet {
             defaults.set(dailyTargetMinutes, forKey: Keys.dailyTarget)
+            if dailyTargetMinutes != oldValue { timerSync.dailyTargetChanged(dailyTargetMinutes) }
             publishWidgetSnapshot()
         }
     }
 
+    /// When to ask for an App Store rating (see `ReviewPrompt`).
+    private(set) var reviewPrompt: ReviewPrompt {
+        didSet {
+            if let data = try? JSONEncoder().encode(reviewPrompt) { defaults.set(data, forKey: Keys.reviewPrompt) }
+        }
+    }
+    /// Automation keeps the prompt away (it always shows in development builds).
+    @ObservationIgnored var reviewPromptSuppressed = false
+    @ObservationIgnored var appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+
+    /// Call when the summary of a just-finished session closes. True (once) when this is
+    /// the moment to ask for a rating: nothing running, and the rules in `ReviewPrompt`.
+    func takeReviewRequest() -> Bool {
+        let now = controller.timeSource.now()
+        guard !reviewPromptSuppressed, !controller.hasActiveSession, reviewPrompt.shouldAsk(version: appVersion, now: now) else { return false }
+        reviewPrompt.markAsked(version: appVersion, now: now)
+        return true
+    }
+
     enum Keys {
+        static let reviewPrompt = "reviewPrompt"
         static let autoSave = "autoSaveToCalendar"
         static let location = "locationLearning"
         static let chime = "chimeMinutes"
@@ -254,6 +286,7 @@ final class AppModel {
         liveActivitiesEnabled: Bool = true,
         alarmScheduler: (any AlarmScheduling)? = nil,
         loadHistoryInBackground: Bool = true,
+        syncIdentity: SyncIdentity? = nil,
         launchArguments: [String] = ProcessInfo.processInfo.arguments
     ) {
         self.container = container
@@ -268,6 +301,13 @@ final class AppModel {
         self.location = location ?? LocationService()
         #endif
         explainers = ExplainerCenter(defaults: defaults)
+        // Timer sync rides on iCloud sync: on only when the store mirrors to CloudKit (or
+        // a test names this device).
+        var syncsTimer = syncIdentity != nil
+        if case .cloudKit = storeInfo.mode { syncsTimer = true }
+        let timerSync = TimerSyncService(controller: controller, context: container.mainContext,
+                                         identity: syncIdentity ?? SyncIdentity.current(defaults: defaults), isOn: syncsTimer)
+        self.timerSync = timerSync
         Self.removeRetiredKeys(defaults)
         suggestions = SuggestionService(defaults: defaults, schedulesNotifications: schedulesSuggestions)
         let focus = FocusOverrides.load(defaults)
@@ -276,20 +316,14 @@ final class AppModel {
                               enabled: focus.alarmOn(setting: defaults.bool(forKey: Keys.alarmOnTimeUp)))
         // Automation: -skipIntro also keeps every one-off explainer away.
         explainers.suppressed = launchArguments.contains("-skipIntro")
-        if case .cloudKit(let id) = storeInfo.mode {
-            sync = SyncMonitor(containerID: id)
-            // CloudKit set up without trapping: clear the crash-loop marker once it has
-            // either reported an event or stayed alive for a while.
-            let defaults = defaults
-            sync.onHealthy = { HoraStore.cloudAttemptSucceeded(defaults) }
-        } else {
-            sync = SyncMonitor(containerID: nil)
-        }
+        reviewPromptSuppressed = launchArguments.contains("-skipIntro")
+        sync = Self.makeSyncMonitor(storeInfo.mode, defaults)
         autoSaveToCalendar = defaults.bool(forKey: Keys.autoSave)
         locationLearning = defaults.bool(forKey: Keys.location)
         chimeMinutes = defaults.integer(forKey: Keys.chime)
         hasSeenLocationExplainer = defaults.bool(forKey: Keys.locationExplainer)
         iCloudSyncEnabled = defaults.bool(forKey: Keys.iCloudSync)
+        reviewPrompt = defaults.data(forKey: Keys.reviewPrompt).flatMap { try? JSONDecoder().decode(ReviewPrompt.self, from: $0) } ?? ReviewPrompt()
         hasSeenIntro = defaults.bool(forKey: Keys.seenIntro)
         // Targets below 2 h (from before the 2–8 h range) become 2 h.
         let storedTarget = defaults.integer(forKey: Keys.dailyTarget)
@@ -307,10 +341,14 @@ final class AppModel {
         controller.chimeIntervalDidChange()
         notifications.alarmCovers = { [weak alarms] state, now in alarms?.covers(state, now: now) ?? false }
         alarms.onCoverageChanged = { [weak controller] in controller?.broadcast() }
-        controller.addObserver(notifications)
-        controller.addObserver(alarms)
+        // First, so the observers below already know which device holds the timer. The
+        // end notification, the alarm and the Live Activity exist on that device only.
+        controller.addObserver(timerSync)
+        let isHolding: () -> Bool = { [weak self] in self?.timerSync.isHolding ?? true }
+        controller.addObserver(HeldOnlyObserver(notifications, isHolding: isHolding))
+        controller.addObserver(HeldOnlyObserver(alarms, isHolding: isHolding))
         liveActivities.allowsLockControl = pauseFromLockScreen
-        if liveActivitiesEnabled { controller.addObserver(liveActivities) }
+        if liveActivitiesEnabled { controller.addObserver(HeldOnlyObserver(liveActivities, isHolding: isHolding)) }
         controller.addObserver(WidgetSessionObserver(model: self))
         controller.onEvent = { [weak self, weak controller] event in
             Haptics.play(for: event)
@@ -326,10 +364,7 @@ final class AppModel {
         notifications.onSuggestionResponse = { [weak self] id, action in
             self?.handleSuggestionResponse(patternID: id, action: action)
         }
-        sync.onImport = { [weak self] in
-            guard let self else { return }
-            Task { await self.handleImportedChanges() }
-        }
+        wireSync()
 
         seedDefaultCategoriesIfNeeded()
         seedDefaultPresetsIfNeeded()
@@ -358,7 +393,7 @@ final class AppModel {
             refreshLearning()
         }
         if liveActivitiesEnabled {
-            liveActivities.cleanUpStale(activeSessionID: controller.hasActiveSession ? controller.state?.id : nil)
+            liveActivities.cleanUpStale(activeSessionID: controller.hasActiveSession && timerSync.isHolding ? controller.state?.id : nil)
         }
         controller.broadcast()
 
@@ -368,6 +403,63 @@ final class AppModel {
             showIntro = true
         }
         offerAlarmOnceAfterUpdate()
+    }
+
+    private static func makeSyncMonitor(_ mode: HoraStore.Mode, _ defaults: UserDefaults) -> SyncMonitor {
+        guard case .cloudKit(let id) = mode else { return SyncMonitor(containerID: nil) }
+        let monitor = SyncMonitor(containerID: id)
+        // CloudKit set up without trapping: clear the crash-loop marker once it has either
+        // reported an event or stayed alive for a while.
+        monitor.onHealthy = { HoraStore.cloudAttemptSucceeded(defaults) }
+        return monitor
+    }
+
+    /// Connects the sync monitor and timer sync to this model (again after a reopen).
+    private func wireSync() {
+        sync.onImport = { [weak self] in
+            guard let self else { return }
+            Task { await self.handleImportedChanges() }
+        }
+        timerSync.archive = { [weak self] in _ = self?.archive($0) }
+        timerSync.isArchived = { [weak self] in self?.record(id: $0) != nil }
+        timerSync.onNotices = { [weak self] in self?.timerEndedElsewhere($0) }
+        timerSync.onSettings = { [weak self] in self?.applySyncedSettings($0) }
+    }
+
+    // MARK: Turning sync on without a restart
+
+    /// Reopens the store with iCloud mirroring right away, so turning sync on needs no
+    /// restart. The same file is opened again with CloudKit; the store used until now is
+    /// kept open and idle (closing a store under live objects is what crashes). Turning
+    /// sync *off* still waits for the next launch: a running CloudKit mirror can't be
+    /// taken down safely.
+    ///
+    /// If iCloud can't start (no account, not entitled, …) nothing changes except that
+    /// Settings now says why, exactly as it would after a restart.
+    func turnOnSyncNow(open: () -> HoraStore.Setup = { HoraStore.open(syncRequested: true) },
+                       monitor: ((HoraStore.Mode, UserDefaults) -> SyncMonitor)? = nil) {
+        guard iCloudSyncEnabled, storeInfo.mode == .local else { return }
+        try? context.save()
+        // Same guard as at launch: if CloudKit kills the app while starting, the next
+        // launch stays local and says so.
+        _ = HoraStore.beginCloudAttempt(defaults)
+        let setup = open()
+        guard case .cloudKit = setup.mode else {
+            HoraStore.cloudAttemptSucceeded(defaults)
+            storeInfo = StoreInfo(mode: storeInfo.mode, problem: setup.problem, storeError: storeInfo.storeError, syncRequestedAtLaunch: true)
+            return
+        }
+        retiredContainers.append(container)
+        container = setup.container
+        storeInfo = StoreInfo(setup, syncRequested: true)
+        sync = (monitor ?? Self.makeSyncMonitor)(setup.mode, defaults)
+        let old = timerSync
+        timerSync = TimerSyncService(controller: controller, context: container.mainContext, identity: old.identity, isOn: true)
+        wireSync()
+        controller.replaceObserver(old, with: timerSync)
+        storeGeneration += 1
+        controller.broadcast()
+        Task { await refreshLearningInBackground(dedupeFirst: true) }
     }
 
     /// The introduction asks whether timers should ring as alarms (1.1). People who saw the
@@ -524,6 +616,7 @@ final class AppModel {
             banner = "Break logged"
             return
         }
+        reviewPrompt.sessionFinished(focused: finished.focused(at: finished.finishedAt ?? finished.lastEventDate), isBreak: false)
         summary = SummaryRoute(id: record.id, justFinished: true)
         if present {
             explainers.trigger(.summary)
@@ -769,7 +862,62 @@ final class AppModel {
 
     /// Synced changes arrived: merge duplicates, then rebuild what depends on history.
     func handleImportedChanges() async {
+        syncTimer()
         await refreshLearningInBackground(dedupeFirst: true)
+    }
+
+    // MARK: Timer sync
+
+    /// Merges what other devices say about the running timer (and the synced settings).
+    func syncTimer() {
+        let wasActive = controller.hasActiveSession
+        timerSync.pull()
+        guard wasActive != controller.hasActiveSession else { return }
+        if !controller.hasActiveSession {
+            showFocus = false
+            explainers.sessionEnded()
+        } else {
+            // A timer started on another device just appeared here.
+            explainers.sessionStarted()
+            explainers.trigger(.timerSync)
+        }
+        refreshSuggestions()
+    }
+
+    /// Brings the Live Activity and the alarm to this device ("Continue here", Handoff).
+    func continueTimerHere() {
+        timerSync.continueHere()
+    }
+
+    /// Tells the person why their timer is gone: an alert in the app, and a notification
+    /// too when Hora isn't on screen (public wording there: a private timer stays private).
+    private func timerEndedElsewhere(_ notices: [TimerEndNotice]) {
+        guard let notice = notices.last else { return }
+        endNotice = notice
+        summary = nil
+        let kind = timerSync.identity.kind
+        if UIApplication.shared.applicationState != .active {
+            notifications.postTimerEnded(id: notice.id, body: notice.message(ownKind: kind, public: true))
+        }
+    }
+
+    /// What the alert says (in the app, so a private timer shows its name).
+    func endNoticeMessage(_ notice: TimerEndNotice) -> String {
+        notice.message(ownKind: timerSync.identity.kind)
+    }
+
+    func dismissEndNotice() {
+        if let notice = endNotice { notifications.removeTimerEnded(id: notice.id) }
+        endNotice = nil
+    }
+
+    /// Another device changed Quick starts or the daily target.
+    private func applySyncedSettings(_ synced: SyncedSettings) {
+        if let list = synced.quickStarts?.value, list != quickStarts { quickStarts = list }
+        if let target = synced.dailyTarget?.value {
+            let minutes = DailyTarget.normalize(target)
+            if minutes != dailyTargetMinutes { dailyTargetMinutes = minutes }
+        }
     }
 
     // MARK: Explainers
@@ -795,6 +943,7 @@ final class AppModel {
             }
         case .enableICloud:
             iCloudSyncEnabled = true
+            turnOnSyncNow()
         case .enableSuggestions:
             Task {
                 await notifications.requestAuthorizationIfNeeded()
@@ -1097,6 +1246,7 @@ final class AppModel {
     /// mirrored to iCloud as well.
     func deleteAllData() {
         controller.reset()
+        timerSync.eraseRows()
         for r in (try? context.fetch(FetchDescriptor<FocusSessionRecord>())) ?? [] { context.delete(r) }
         for p in (try? context.fetch(FetchDescriptor<Place>())) ?? [] { context.delete(p) }
         for p in (try? context.fetch(FetchDescriptor<TimerPreset>())) ?? [] { context.delete(p) }
@@ -1189,6 +1339,7 @@ final class AppModel {
             explainers.sessionEnded()
             if !s.isBreakSession { summary = SummaryRoute(id: record.id, justFinished: true) }
         }
+        syncTimer()
         controller.broadcast()
         publishWidgetSnapshot()
         watchLink?.listsMayHaveChanged()

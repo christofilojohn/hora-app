@@ -18,6 +18,8 @@ final class WatchStore {
 
     @ObservationIgnored private var transport: WatchClientTransport?
     @ObservationIgnored private var hapticFor: Date?
+    /// The link has come up in this launch, and the phone's latest context was applied.
+    @ObservationIgnored private var linkIsUp = false
 
     var session: WatchSession? { context?.session }
     var starts: [WatchStart] { context?.starts ?? [WatchStart.justFive] }
@@ -31,7 +33,11 @@ final class WatchStore {
     func connect(_ transport: WatchClientTransport) {
         self.transport = transport
         transport.onContext = { [weak self] data in self?.receive(contextData: data) }
-        transport.onReachability = { [weak self] reachable in self?.isReachable = reachable }
+        transport.onReachability = { [weak self] reachable in
+            self?.isReachable = reachable
+            // Reported once the link is up, after the context the phone last sent.
+            self?.linkIsUp = true
+        }
         transport.onTransferFinished = { [weak self] in self?.refreshOutbox() }
         transport.activate()
     }
@@ -111,6 +117,26 @@ final class WatchStore {
     private func queue(_ command: WatchCommand) {
         outbox.enqueue(command)
         transport?.queue(command)
+    }
+
+    // MARK: Shortcuts
+
+    /// Gives a just-launched app (a shortcut or the Action button started it in the
+    /// background) a moment to hear from the iPhone, so the command goes as a message and
+    /// is judged against the current timer, not last time's.
+    func waitForPhone(upTo seconds: Double = 2.5) async {
+        let deadline = Date.now.addingTimeInterval(seconds)
+        while Date.now < deadline, !(linkIsUp && transport?.isReachable == true) {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+    }
+
+    /// Waits until a command sent as a message was answered (or was queued instead).
+    func waitForReply(upTo seconds: Double = 5) async {
+        let deadline = Date.now.addingTimeInterval(seconds)
+        while Date.now < deadline, inFlight {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
     }
 
     // MARK: Haptic at zero

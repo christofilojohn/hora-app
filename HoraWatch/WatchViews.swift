@@ -7,7 +7,9 @@ struct WatchRootView: View {
         @Bindable var store = store
         NavigationStack {
             Group {
-                if let session = store.session {
+                if showsCustomDemo {
+                    CustomTimerView()
+                } else if let session = store.session {
                     TabView {
                         RunningView(session: session)
                         StartsList()
@@ -24,6 +26,15 @@ struct WatchRootView: View {
             }
             Button("Cancel", role: .cancel) { store.pendingReplace = nil }
         }
+    }
+
+    /// Debug: `-demoCustom` opens the Custom timer screen (for screenshots).
+    private var showsCustomDemo: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-demoCustom")
+        #else
+        false
+        #endif
     }
 
     private var confirmTitle: String {
@@ -161,6 +172,16 @@ struct StartsList: View {
                     .listItemTint(Palette.color(start.hueIndex).opacity(0.35))
                     .accessibilityIdentifier("watch.start.\(start.kind.rawValue)")
             }
+            NavigationLink {
+                CustomTimerView()
+            } label: {
+                HStack(spacing: 8) {
+                    SymbolBadge(symbol: "slider.horizontal.3", color: .gray, size: 28)
+                    Text("Custom").font(.headline)
+                }
+                .padding(.vertical, 2)
+            }
+            .accessibilityIdentifier("watch.start.custom")
             if store.isWaiting && store.session == nil {
                 Label("Waiting for iPhone", systemImage: "iphone.slash")
                     .font(.caption2)
@@ -173,6 +194,36 @@ struct StartsList: View {
         .overlay {
             if store.inFlight { ProgressView() }
         }
+    }
+}
+
+/// A timer of any length: turn the Digital Crown, tap Start. Remembers the last length.
+struct CustomTimerView: View {
+    @Environment(WatchStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(WatchCustomTimer.defaultsKey) private var minutes = WatchCustomTimer.defaultMinutes
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Picker("Minutes", selection: $minutes) {
+                ForEach(WatchCustomTimer.choices, id: \.self) { m in
+                    Text(WatchCustomTimer.label(m)).tag(m)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.wheel)
+            .accessibilityIdentifier("watch.custom.minutes")
+            Button {
+                store.tap(.custom(minutes: minutes))
+                dismiss()
+            } label: {
+                Label("Start", systemImage: "play.fill")
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Palette.color(3))
+            .accessibilityIdentifier("watch.custom.start")
+        }
+        .navigationTitle("Custom")
     }
 }
 

@@ -3,7 +3,8 @@ import Foundation
 /// What Settings says about iCloud sync, in plain words. Pure, so every state is testable.
 enum SyncStatus: Equatable {
     case off
-    /// The setting changed; it applies the next time Hora starts.
+    /// Turned on, but the store couldn't be reopened while running (rare: turning it on
+    /// normally applies at once); it applies the next time Hora starts.
     case turnsOnAfterRestart
     case turnsOffAfterRestart
     case unavailable(String)

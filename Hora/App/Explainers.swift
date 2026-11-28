@@ -27,6 +27,7 @@ enum ExplainerID: String, CaseIterable, Identifiable, Sendable {
     case alarm
     case focusFilter
     case watch
+    case timerSync
 
     var id: String { rawValue }
 
@@ -52,6 +53,7 @@ enum ExplainerID: String, CaseIterable, Identifiable, Sendable {
         case .alarm: 17
         case .focusFilter: 18
         case .watch: 19
+        case .timerSync: 20
         }
     }
 }
@@ -165,8 +167,11 @@ enum ExplainerCatalogue {
                   body: "Add where you are, like Home or Library. Sessions you start there are filed under that name. One reading each time, kept with your other Hora data."),
         Explainer(id: .iCloud, group: .learningAndPrivacy, hue: 4, art: .symbol("icloud.fill"),
                   title: "Sync with your iCloud",
-                  body: "Timers, history and places go to your own private iCloud, visible only to you. Takes effect the next time Hora opens.",
+                  body: "Timers, history, places and the running timer go to your own private iCloud, visible only to you.",
                   action: .enableICloud),
+        Explainer(id: .timerSync, group: .extras, hue: 4, art: .symbol("arrow.triangle.2.circlepath"),
+                  title: "One timer, every device",
+                  body: "With iCloud sync on, the running timer shows on your other devices. One of them shows the Live Activity and rings; tap Continue here to move that. iCloud can take a moment."),
         Explainer(id: .liveActivity, group: .extras, hue: 3, art: .shrinkingDisc,
                   title: "On your Lock Screen too",
                   body: "The running timer shows on the Lock Screen and in the Dynamic Island. Add the Hora widget for a one-tap start."),

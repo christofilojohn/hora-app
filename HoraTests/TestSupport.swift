@@ -10,7 +10,8 @@ enum TestSupport {
                       learning: LearningService = LearningService(vectorizer: NoVectors()),
                       location: LocationService? = nil,
                       alarmScheduler: (any AlarmScheduling)? = nil,
-                      store: InMemoryActiveSessionStore = InMemoryActiveSessionStore()) -> AppModel {
+                      store: InMemoryActiveSessionStore = InMemoryActiveSessionStore(),
+                      syncIdentity: SyncIdentity? = nil) -> AppModel {
         let controller = SessionController(timeSource: clock, store: store)
         let defaults = defaults ?? freshDefaults()
         return AppModel(container: container, controller: controller, defaults: defaults,
@@ -18,7 +19,7 @@ enum TestSupport {
                         location: location ?? LocationService(provider: SimulatedLocationProvider(access: .notDetermined)),
                         schedulesSuggestions: false, liveActivitiesEnabled: false,
                         alarmScheduler: alarmScheduler ?? FakeAlarmScheduler(access: .notDetermined),
-                        loadHistoryInBackground: false, launchArguments: ["-skipIntro"])
+                        loadHistoryInBackground: false, syncIdentity: syncIdentity, launchArguments: ["-skipIntro"])
     }
 
     /// Whether a configuration has CloudKit explicitly off (`.none`).

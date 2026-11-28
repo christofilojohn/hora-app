@@ -31,6 +31,7 @@ struct ActivityContentTests {
         #expect(a.phase == .paused)
         #expect(a.frozenSeconds == 500)
         #expect(a.frozenFraction == 500.0 / 600.0)
+        #expect(a.frozenCompletion == 1 - 500.0 / 600.0)
         #expect(a.overtimeBeginsAt == nil)
         #expect(a == b, "no update needed while nothing changes")
     }

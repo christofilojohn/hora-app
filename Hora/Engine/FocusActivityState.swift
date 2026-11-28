@@ -50,6 +50,13 @@ nonisolated struct FocusActivityState: Codable, Hashable, Sendable {
         return min(1, max(0, frozenSeconds / plannedSeconds))
     }
 
+    /// Fraction of the plan already done when frozen (paused), 0...1: what a progress bar
+    /// that fills up shows. Overtime is full; an open-ended timer has no plan to fill.
+    var frozenCompletion: Double {
+        guard clock == .countdown, let plannedSeconds, plannedSeconds > 0 else { return clock == .overtime ? 1 : 0 }
+        return 1 - frozenFraction
+    }
+
     /// When a running countdown will cross into overtime. Used as the activity's stale date
     /// so the system re-renders it with the overtime look at the right moment.
     var overtimeBeginsAt: Date? {

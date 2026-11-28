@@ -329,6 +329,36 @@ struct WatchLinkTests {
         #expect(late?.outcome == .ignored)
     }
 
+    @Test func customLengthFromTheWatchStartsAndReplaces() throws {
+        let (m, clock, transport, _) = linked()
+        // The command carries the minutes, and survives the wire.
+        let command = WatchCommand(action: .start, start: .custom(minutes: 37), issuedAt: clock.now())
+        let back = try #require(WatchWire.decode(WatchCommand.self, from: WatchWire.encode(command)!))
+        #expect(back.startKind == .custom && back.startMinutes == 37)
+
+        #expect(transport.deliver(command)?.outcome == .applied)
+        let first = try #require(m.controller.state)
+        #expect(first.plannedDuration == TimeInterval(2220) && !first.isQuickStart && first.label.isEmpty)
+
+        // While one runs, a custom start finishes it and starts the new one.
+        clock.advance(300)
+        let second = transport.deliver(WatchCommand(action: .start, start: .custom(minutes: 90), issuedAt: clock.now()))
+        #expect(second?.outcome == .applied)
+        let planned: TimeInterval? = m.controller.state?.plannedDuration
+        #expect(planned == TimeInterval(5400))
+        #expect(m.record(id: first.id)?.focusedSeconds == 300)
+
+        // Lengths are kept in range on the watch; a command without minutes is refused.
+        #expect(WatchStart.custom(minutes: 0).minutes == 1 && WatchStart.custom(minutes: 5000).minutes == 600)
+        var broken = WatchCommand(action: .start, start: .custom(minutes: 10), issuedAt: clock.now())
+        broken.startMinutes = nil
+        #expect(transport.deliver(broken)?.outcome == .ignored)
+        broken = WatchCommand(action: .start, start: .custom(minutes: 10), issuedAt: clock.now())
+        broken.startMinutes = 100_000
+        #expect(transport.deliver(broken)?.outcome == .ignored)
+        #expect(planned == m.controller.state?.plannedDuration)
+    }
+
     @Test func startingWhileRunningFinishesAndStarts() throws {
         let (m, clock, transport, _) = linked()
         m.start(StartRequest(label: "Write thesis", minutes: 50, hueIndex: 3, symbol: "pencil"), present: false)

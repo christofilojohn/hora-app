@@ -191,6 +191,16 @@ drives the real link once the phone's state has arrived (used to check the pairi
 end without touching the screen). Screenshots: `docs/screenshots/b11-watch-*.png`; App Store
 sizes in `docs/appstore/watch/`.
 
+The start list ends with **Custom** (pick a length with the Digital Crown: every minute to an
+hour, then every five minutes to three hours; the command carries the minutes as
+`startMinutes` with kind `custom`). The watch app also has its own Shortcuts actions
+(`HoraWatch/WatchIntents.swift`): **Start or Finish Timer** (one button for both, made for the
+Apple Watch Ultra's Action button: Settings → Action Button → Shortcut), Start Timer, Finish
+Timer and Pause or Resume. They send the same commands as the buttons on screen. Debug:
+`-runShortcut toggle|start|finish|pause [minutes]` runs one over the real link, `-autoCommand
+start:<title>` / `startCancel:<title>` taps a row of the start list, `-demoIdle -demoCustom`
+shows the Custom screen.
+
 Simulator builds need no signing (`DEVELOPMENT_TEAM` is empty). Unsigned simulator builds
 have no App Group or iCloud entitlement: the app then keeps the shared files in a folder of
 the simulated device (simulator only) and reports iCloud as unavailable.
@@ -452,7 +462,7 @@ Hora is on-device by default. If you turn on iCloud sync, your data is stored in
 private iCloud, visible only to you. No servers of ours, no accounts, no analytics, no third
 parties. All learning runs on the device. Hora has no networking code of its own; the
 only thing that talks to a server is SwiftData's CloudKit mirroring (only with sync on).
-Hora is free, with no in-app purchases and no StoreKit code.
+Hora is free, with no in-app purchases. StoreKit is used only to ask for an App Store rating.
 
 - Dictation uses `SFSpeechRecognizer` with `requiresOnDeviceRecognition = true`.
 - Calendar: "Save to Calendar" opens the system editor (no permission). Auto-save uses
@@ -516,7 +526,7 @@ Cloudflare Pages at https://horaapp.pages.dev. Redeploy after any change with
 - Info.plist: `ITSAppUsesNonExemptEncryption = NO` (no CryptoKit/CommonCrypto; the only hash
   is an FNV-1a label key), category `public.app-category.productivity`. Version 1.1 (2) for
   the app, the widget extension and both watch targets (1.0 (1) is live on the App Store, tagged `v1.0`).
-- Hora is free: no in-app purchases, no StoreKit.
+- Hora is free: no in-app purchases; StoreKit only asks for a rating.
 
 ## iCloud sync setup (owner)
 
@@ -540,8 +550,10 @@ To enable it for device builds:
    `project.yml` and remove the iCloud keys from `Config/Hora.entitlements`; Settings then
    says sync isn't set up in this build.
 
-How the app behaves: the setting applies at the next launch (one store container per
-process; the same file is opened with or without CloudKit). Before opening with CloudKit it
+How the app behaves: turning sync on reopens the same store file with CloudKit at once
+(`AppModel.turnOnSyncNow`: the views are rebuilt on the new container and the old one stays
+open and idle); turning it off applies at the next launch, because a running CloudKit mirror
+can't be taken down safely. Before opening with CloudKit it
 checks the running binary's entitlements and the iCloud account; if either is missing it
 stays local and Settings says why. A crash-loop guard turns sync off (and says so) if a
 previous launch died while starting CloudKit. The session in progress stays in its local

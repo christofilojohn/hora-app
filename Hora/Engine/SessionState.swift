@@ -139,6 +139,9 @@ nonisolated struct SessionState: Codable, Equatable, Sendable, Identifiable {
     /// in Focus). Nil = Default (follow the Focus filter, then the setting). Optional, so
     /// older JSON decodes.
     var alarm: AlarmChoice?
+    /// The length it was started with, which "Restart" goes back to (`plannedDuration`
+    /// moves with "keep going"). Optional, so older JSON decodes.
+    var initialDuration: TimeInterval?
 
     static func start(
         label: String,
@@ -164,7 +167,8 @@ nonisolated struct SessionState: Codable, Equatable, Sendable, Identifiable {
             isBreak: isBreak ? true : nil,
             categoryID: categoryID,
             isPrivate: isPrivate ? true : nil,
-            alarm: alarm.explicit
+            alarm: alarm.explicit,
+            initialDuration: plannedDuration.map { max(1, $0) }
         )
     }
 }
@@ -351,6 +355,18 @@ nonisolated extension SessionState {
             return
         }
         plannedDuration = focused(at: now) + minutes * 60
+    }
+
+    /// Starts the same timer again from now, at the length it was started with. The time
+    /// so far is dropped (it is not logged), and with it the pauses and subtasks; parked
+    /// notes stay. `startedAt` moves, so the calendar event written at the end starts here.
+    mutating func restart(at now: Date) {
+        guard !isFinished else { return }
+        startedAt = now
+        runs = [RunSegment(start: now)]
+        pauses = []
+        subtasks = [SubtaskRecord(name: subtasks.first?.name ?? "", startedAt: now, focusedAtStart: 0)]
+        if let initialDuration { plannedDuration = initialDuration }
     }
 
     mutating func finish(at now: Date) {

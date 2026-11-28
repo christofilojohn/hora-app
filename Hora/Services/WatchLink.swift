@@ -50,6 +50,7 @@ nonisolated enum WatchCommandPolicy {
         case .start:
             guard age <= maxStartAge else { return .ignore("Too late to start.") }
             guard let kind = c.startKind, kind != .unknown, c.startRef != nil else { return .ignore("Update Hora on your iPhone.") }
+            if kind == .custom, c.startMinutes.map(WatchStart.customRange.contains) != true { return .ignore("Update Hora on your iPhone.") }
             return .apply
         case .pause, .resume, .split, .finish:
             guard age <= maxSessionCommandAge else { return .ignore("Too late.") }
@@ -262,6 +263,9 @@ final class WatchLink: SessionObserver {
                 return try target.commandStartQuick(entry)
             case .card:
                 return try target.commandStartCard(ref)
+            case .custom:
+                guard let minutes = command.startMinutes else { throw SessionCommandError.unknownTimer }
+                return try target.commandStart(label: "", minutes: Double(minutes), quickStart: false)
             case .unknown, nil:
                 throw SessionCommandError.unknownTimer
             }
